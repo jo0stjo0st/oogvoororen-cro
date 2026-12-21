@@ -76,6 +76,10 @@ export default function Muziekliefhebbers({sheet}:{sheet:string}){
  .editorial .reading .sg-action{color:white;text-decoration:none}
  `}</style>
  <div className="wide"><nav aria-label="Kruimelpad"><Link href={base}>Hoorapparaten</Link>　›　Muziekliefhebbers</nav>
+ <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({
+  "@context":"https://schema.org","@type":"ItemList",name:"Hoortoestellen voor muziekliefhebbers",numberOfItems:3,
+  itemListElement:models.slice(0,3).map((m,i)=>({"@type":"ListItem",position:i+1,name:m.name,url:m.url,image:m.img}))
+ }).replace(/</g,"\\u003c")}}/>
  <section className="editorial">
  <header><p className="kicker">Muziekliefhebbers · Nederland</p><h1>De 4 beste hoortoestellen voor muziekliefhebbers</h1>
  <p>Wat maakt dat een piano anders klinkt dan een gitaar, zelfs als ze dezelfde noot spelen? Dat zit voor een deel in de boventonen. Ook het ritme, de diepte van de bas en het verschil tussen zachte en luide passages bepalen hoe u muziek beleeft.</p>

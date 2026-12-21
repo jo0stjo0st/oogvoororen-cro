@@ -137,6 +137,10 @@ export default function Allround({sheet}:{sheet:string}){
  .editorial .reading .sg-action{color:white;text-decoration:none}
  `}</style>
  <div className="wide"><nav aria-label="Kruimelpad"><Link href={base}>Hoorapparaten</Link>　›　Allround</nav>
+ <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({
+  "@context":"https://schema.org","@type":"ItemList",name:"Beste allround hoortoestellen van 2026",numberOfItems:5,
+  itemListElement:models.slice(0,5).map((m,i)=>({"@type":"ListItem",position:i+1,name:m.name,url:m.url,image:m.img}))
+ }).replace(/</g,"\\u003c")}}/>
  <section className="editorial">
  <header><p className="kicker">Top 5 · Nederland</p><h1>De 5 beste allround hoortoestellen van 2026</h1>
  <p>Hoe goed verstaat u iemand aan een volle tafel? Hoe natuurlijk klinkt muziek? En zit het toestel aan het einde van de dag nog prettig? In deze top 5 leest u hoe de modellen van elkaar verschillen en wat klanten er in het dagelijks gebruik van merken.</p>
@@ -150,8 +154,6 @@ export default function Allround({sheet}:{sheet:string}){
  <p>De klantreviews laten zien hoe individuele dragers hun toestel ervaren. Bij elk citaat vindt u de datum en een link naar de beoordelingen van dat model.</p>
  <h2>Welke situatie is voor u belangrijk?</h2>
  <div className="topics">{[["Tv en gesprekken thuis","bluetooth"],["Onzichtbare toestellen","onzichtbaar"],["Oplaadbare toestellen","oplaadbaar"],["Met vergoeding","met-vergoeding"],["In het oor","de-beste-in-het-oor-hoortoestellen"]].map(([label,path])=><a key={path} href={"https://oogvoororen.nl/hoortoestellen/"+path}>{label} →</a>)}</div>
- <h2>Wat zeggen de Consumentenbond en Radar?</h2><p>Hun onderzoeken naar de aanschaf van hoortoestellen gaan onder meer over kosten, vergoedingen, keuzevrijheid en de kwaliteit van het advies. Sommige testresultaten van de Consumentenbond zijn alleen voor leden beschikbaar.</p>
- <p>Zo’n onderzoek geeft houvast bij de aankoop. Voor een persoonlijk advies kijkt een audicien ook naar uw audiogram en naar de momenten waarop u moeite hebt met horen.</p>
  <a className="sg-action" href={appointment}>Plan een afspraak met een audicien →</a>
  <h2>Wat kost een goed hoortoestel?</h2><p>Dat hangt af van het merk, de techniek en uw verzekering. De Nederlandse zorgverzekering kan een groot deel van de kosten vergoeden. Een toestel uit het topsegment op de vrije markt kan enkele duizenden euro’s per oor kosten. Het duurste model hoeft voor uw situatie niet de beste keuze te zijn.</p>
  <p><a href="https://oogvoororen.nl/hoortoestellen">Bekijk alle prijzen</a> of <a href="https://oogvoororen.nl/hoortoestellen/met-vergoeding">bekijk toestellen met vergoeding</a>.</p>
