@@ -1,4 +1,4 @@
-import Image from "next/image";
+import {Entry} from "./ranked-entry";
 import Link from "next/link";
 import {ProductSiteHeader,ProductSiteFooter} from "@/components/product-site-shell";
 import {base} from "./selection-data";
@@ -128,22 +128,6 @@ const models=[
   }
 ];
 
-function Entry({index}:{index:number}){
- const {name,url,img,price,copy,review}=models[index];
- return <article className="full-review">
- <a className="sg-photo" href={url}>{index<5&&<b aria-label={"Nummer "+(index+1)}>{index+1}</b>}<Image src={img} alt={name} unoptimized priority={!index} width={400} height={400}/></a>
- <div className="copy">
- <div><p className="kicker">{copy[0]}</p><h2><a href={url}>{name}</a></h2></div>
- <p>{copy[1]}</p><p>{copy[2]}</p>
- {review?<figure className="rank-note">
- <strong>Ervaring van een klant</strong><blockquote>“{review.quote}”</blockquote>
- <figcaption>{review.name} · {review.date} · <a className="underline" href={review.href}>{review.count===1?"Lees de review":"Lees alle "+review.count+" reviews"}</a></figcaption>
- </figure>:<p className="rank-note">Voor dit toestel is nog geen klantreview geplaatst.</p>}
- </div>
- <div className="buy"><div className="sg-cost">{index>=5&&<span>Categorie 5 · Na vergoeding vanaf<br/></span>}<strong>{price}</strong> per stuk</div>
- <a className="sg-link" href={url}>Bekijk toestel →</a><a className="advice-link" href={appointment}>Vraag advies</a></div>
- </article>
-}
 export default function Allround({sheet}:{sheet:string}){
  return <><ProductSiteHeader country="NL" hideBreadcrumb productName="Allround"/><main id="main-content" className="sg">
  <style>{sheet}</style><style>{`
@@ -158,9 +142,9 @@ export default function Allround({sheet}:{sheet:string}){
  <p>Hoe goed verstaat u iemand aan een volle tafel? Hoe natuurlijk klinkt muziek? En zit het toestel aan het einde van de dag nog prettig? In deze top 5 leest u hoe de modellen van elkaar verschillen en wat klanten er in het dagelijks gebruik van merken.</p>
  <p>De <strong>Signia Pure Charge&amp;Go MaX 7</strong> staat op één vanwege de manier waarop hij gesprekken met wisselende sprekers in rumoer ondersteunt. Bij de Widex Allure AI 440 valt vooral de muziekweergave op en bij de Oticon Reveal 1 de balans tussen stemmen en omgevingsgeluid.</p>
  <p>U ziet hier de Nederlandse prijzen. <a className="underline" href="#vergoeding">Bekijk ook onze twee keuzes met zorgvergoeding ↓</a></p></header>
- {[0,1,2,3,4].map(i=><Entry index={i} key={i}/>)}
+ {[0,1,2,3,4].map(i=><Entry device={models[i]} rank={i+1} key={i}/>)}
  <header id="vergoeding"><h2>Onze keuzes met zorgvergoeding</h2><p>Deze twee hoortoestellen vallen in categorie 5. De bedragen zijn vanafprijzen per toestel na vergoeding in Nederland.</p></header>
- {[5,6].map(i=><Entry index={i} key={i}/>)}
+ {[5,6].map(i=><Entry device={models[i]} key={i}/>)}
  <div className="reading"><h2>Hoe komt de top 5 tot stand?</h2>
  <p>De ranglijst van Oogvoororen draait om vijf punten: geluidskwaliteit, spraak verstaan in rumoer, draagcomfort, batterijduur en prijs-kwaliteitverhouding. Bij het samenstellen van de lijst kijken onze audiciens naar de techniek én naar alledaagse situaties, van een gesprek thuis tot een etentje in een druk restaurant.</p>
  <p>De klantreviews laten zien hoe individuele dragers hun toestel ervaren. Bij elk citaat vindt u de datum en een link naar de beoordelingen van dat model.</p>
