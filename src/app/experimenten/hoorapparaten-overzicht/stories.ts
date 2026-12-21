@@ -1,8 +1,8 @@
 import {devices} from "./selection-data";
 const names=["Pure Charge&Go MaX 7","Oticon Intent 1 miniRITE","Phonak Audéo EON Sphere E90","ReSound Vivia 960","Silk Charge&Go IX 7","Bernafon Encanta 400 Pro miniRITE","Phonak Audéo EON E90","Phonak Audéo Fit L90","Insio Charge&Go CIC IX 7","Active Mini IX 7","Styletto IX 7","Oticon Zeal 1","Starkey Signature Series 24 CIC R NW","Pure Charge&Go BCT IX 7","Insio IX 7 - IIC"];
-type Story={title:string;intro:string;test:string;entries:[number,string,string,string?,string?][]};
+type Story={title:string;intro:string;test:string;entries:[model:number,reason:string,description:string,technology?:string,comparison?:string][]};
 export const stories:Record<string,Story>={
- allround:{title:"De 5 beste allround hoorapparaten van 2026",intro:"Wat maakt een hoorapparaat een goede allrounder? U wilt er ’s ochtends thuis mee kunnen praten, onderweg het verkeer horen en ’s avonds in gezelschap een gesprek volgen. Bij elk van deze vijf modellen leest u waar het verschil zit en hoe u dat zelf kunt uitproberen.",test:"Kies twee toestellen die bij uw dag passen. Probeer ze op dezelfde plekken en vraag dezelfde persoon met u mee te gaan. Noteer na afloop wanneer u iets moest laten herhalen en hoe moe u was na het gesprek.",entries:[
+ allround:{title:"De 5 beste allround hoorapparaten van 2026",intro:"De Signia MaX 7 staat bovenaan voor gesprekken waarin de sprekers elkaar snel afwisselen. Maar wat als u vooral last hebt van rumoer, of als uw bril in de weg zit? Hieronder leest u wanneer een ander toestel beter bij uw dag kan passen.",test:"Kies twee toestellen die bij uw dag passen. Probeer ze op dezelfde plekken en vraag dezelfde persoon met u mee te gaan. Noteer na afloop wanneer u iets moest laten herhalen en hoe moe u was na het gesprek.",entries:[
   [
     0,
     "Als het gesprek steeds van spreker wisselt",
