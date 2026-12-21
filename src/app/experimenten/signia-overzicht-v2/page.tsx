@@ -35,17 +35,13 @@ const models=[
 {"slug":"signia-pure-chargego-t-ix-3","label":"Pure Charge&Go T IX 3","family":"Pure Charge&Go T IX","price":1655,"img":"https://cdn.oogvoororen.nl/HTTAOUS3HdyrZyLj7QFfMHm4xtKDgUT0Z84pEVkZ-400.webp","level":"3","rating":"10,0 / 2 reviews"},
 {"slug":"signia-styletto-ix-5-oplaadbaar","label":"Styletto IX 5","family":"Styletto IX","price":1945,"img":"https://cdn.oogvoororen.nl/v80YDMuyIDY9yvayCDlIiPJ3AH4CEmnHDvsXdVns-400.webp","level":"5","rating":""},
 {"slug":"signia-insio-ix-3-iic","label":"Insio IX 3 - IIC","family":"Insio IX IIC","price":1795,"img":"https://cdn.oogvoororen.nl/9067-9066-VSJBlKuYlJ0wlARVdxFn46Vuqc74dcrZD3AOI91F-400.webp","level":"3","rating":""},
-{"slug":"signia-cros-pure-chargego-ix","label":"CROS Pure Charge&Go IX","family":"CROS Pure Charge&Go IX","price":1295,"img":"https://cdn.oogvoororen.nl/WbPUGFD4dB6VwesmUNeRJz8SAYIbsk7j04mNmuBo-400.webp","level":"","rating":""},
-{"slug":"signia-cros-silk-chargego-ix","label":"CROS Silk Charge&Go IX","family":"CROS Silk Charge&Go IX","price":1295,"img":"https://cdn.oogvoororen.nl/TOL3xArJvRbaF1YBcbH2cSdRhNVvPRnEtonfYAds-400.webp","level":"","rating":"9,5 / 3 reviews"},
 {"slug":"signia-styletto-ix-3-oplaadbaar","label":"Styletto IX 3","family":"Styletto IX","price":1625,"img":"https://cdn.oogvoororen.nl/rIj6jqRiYkjhngAHKRclXefEB42N9B22pEQpF2d3-400.webp","level":"3","rating":"9,7 / 3 reviews"},
-{"slug":"signia-cros-styletto-ix","label":"CROS Styletto IX","family":"CROS Styletto IX","price":1295,"img":"https://cdn.oogvoororen.nl/9033-rIj6jqRiYkjhngAHKRclXefEB42N9B22pEQpF2d3-400.webp","level":"","rating":""},
 {"slug":"signia-insio-ix-7-cic","label":"Insio IX 7 - CIC","family":"Insio IX CIC","price":2095,"img":"https://cdn.oogvoororen.nl/eU7ZwluxD3bLb4A2yFai6ekaUXB0KBK8V5DGtEYn-400.webp","level":"7","rating":"10,0 / 3 reviews"},
 {"slug":"signia-insio-ix-5-cic","label":"Insio IX 5 - CIC","family":"Insio IX CIC","price":1975,"img":"https://cdn.oogvoororen.nl/9064-eU7ZwluxD3bLb4A2yFai6ekaUXB0KBK8V5DGtEYn-400.webp","level":"5","rating":""},
 {"slug":"signia-insio-ix-3-cic","label":"Insio IX 3 - CIC","family":"Insio IX CIC","price":1795,"img":"https://cdn.oogvoororen.nl/9065-9064-eU7ZwluxD3bLb4A2yFai6ekaUXB0KBK8V5DGtEYn-400.webp","level":"3","rating":""},
 {"slug":"signia-insio-ix-5-iic","label":"Insio IX 5 - IIC","family":"Insio IX IIC","price":1975,"img":"https://cdn.oogvoororen.nl/9066-VSJBlKuYlJ0wlARVdxFn46Vuqc74dcrZD3AOI91F-400.webp","level":"5","rating":""},
 {"slug":"signia-active-ix-oplaadbaar","label":"Active IX","family":"Active IX","price":1545,"img":"https://cdn.oogvoororen.nl/i9FpNEQ2bJbHG3mTwfJ3DHg4NsTPWY1E4uga7diD-400.webp","level":"","rating":""},
 {"slug":"signia-pure-chargego-bct-ix-5","label":"Pure Charge&Go BCT IX 5","family":"Pure Charge&Go BCT IX","price":1975,"img":"https://cdn.oogvoororen.nl/zGVBObXIn24juQ9sPT2U6ZBcewWyqaOVmHAvDcjA-400.webp","level":"5","rating":"10,0 / 4 reviews"},
-{"slug":"signia-cros-pure-chargego-bct-ix","label":"CROS Pure Charge&Go BCT IX","family":"CROS Pure Charge&Go BCT IX","price":1295,"img":"https://cdn.oogvoororen.nl/lnpn3go5aVo6w4IebkKBL8n7i1q5Gc1pThQhnXO3-400.webp","level":"","rating":""},
 {"slug":"signia-motion-chargego-m-ix-5-oplaadbaar","label":"Motion Charge&Go M IX 5","family":"Motion Charge&Go M IX","price":1945,"img":"https://cdn.oogvoororen.nl/eKF6QLIk2rfYhGIVBrgiOGia0G8ncmhPObeCFgJQ-400.webp","level":"5","rating":""},
 {"slug":"signia-motion-chargego-p-ix-5-oplaadbaar","label":"Motion Charge&Go P IX 5","family":"Motion Charge&Go P IX","price":1945,"img":"https://cdn.oogvoororen.nl/1nqBFTy0qtdacGeVZ5Z6zURvxgZRokzcuJChv8in-400.webp","level":"5","rating":""},
 {"slug":"signia-motion-chargego-p-ix-3-oplaadbaar","label":"Motion Charge&Go P IX 3","family":"Motion Charge&Go P IX","price":1625,"img":"https://cdn.oogvoororen.nl/bXW0dOdS1BZNIvcb95mVk6wVphdcT2FYMSfmiyms-400.webp","level":"3","rating":"9,5 / 2 reviews"},
@@ -53,7 +49,6 @@ const models=[
 {"slug":"signia-motion-chargego-sp-ix-3-oplaadbaar","label":"Motion Charge&Go SP IX 3","family":"Motion Charge&Go SP IX","price":1625,"img":"https://cdn.oogvoororen.nl/5T1ZJ1bSRvQfezZfmoXgUDFJdmK0Pin2bpyj9qwT-400.webp","level":"3","rating":""},
 {"slug":"signia-insio-chargego-cic-ix-5-oplaadbaar","label":"Insio Charge&Go CIC IX 5","family":"Insio Charge&Go CIC IX","price":1975,"img":"https://cdn.oogvoororen.nl/oaaMa8POA3U2ajGnptgrIzcCEQgHfJzlKJ9e99qn-400.webp","level":"5","rating":""},
 {"slug":"signia-insio-chargego-cic-ix-3-oplaadbaar","label":"Insio Charge&Go CIC IX 3","family":"Insio Charge&Go CIC IX","price":1670,"img":"https://cdn.oogvoororen.nl/FP2Cif8wYhin9pqfjjyHvKn5imw5SNz2qxL0fkgE-400.webp","level":"3","rating":""},
-{"slug":"signia-cros-active-ix","label":"CROS Active IX","family":"CROS Active IX","price":1295,"img":"https://cdn.oogvoororen.nl/fAGjo1cmGq4rqEiqGIXX6gjI4l5PyxX9CUhuNDKf-400.webp","level":"","rating":""},
 {"slug":"signia-active-mini-ix-3-oplaadbaar","label":"Active Mini IX 3","family":"Active Mini IX","price":1795,"img":"https://cdn.oogvoororen.nl/twHjSs39GsYO29jm4eqSo1wwTzqPJM9ELigKPRdU-400.webp","level":"3","rating":""},
 {"slug":"signia-active-mini-ix-2-oplaadbaar","label":"Active Mini IX 2","family":"Active Mini IX","price":1595,"img":"https://cdn.oogvoororen.nl/9912-twHjSs39GsYO29jm4eqSo1wwTzqPJM9ELigKPRdU-400.webp","level":"2","rating":""},
 {"slug":"signia-insio-chargeengo-ax-5","label":"Insio Charge&Go AX 5","family":"Insio Charge&Go AX","price":1995,"img":"https://cdn.oogvoororen.nl/eOOs76XPvdHw2LGLRFVGwRuSwKcAS4GJ1pWdX71r-400.webp","level":"5","rating":""},
@@ -61,20 +56,20 @@ const models=[
 ];
 const sheet=`
 .sg{color:#193d34;font-size:18px;line-height:1.55;padding-bottom:80px}
-.sg nav{font-size:16px;margin:18px 0;color:#536861}.sg nav a,.sg-row a{color:#00634c;text-decoration:underline;text-underline-offset:4px}
+.sg nav{font-size:16px;margin:8px 0;color:#536861}.sg nav a,.sg-row a{color:#00634c;text-decoration:underline;text-underline-offset:4px}
 .sg h1,.sg h2,.sg h3{line-height:1.16;letter-spacing:-.035em;font-weight:750;margin:0;text-wrap:balance}
 .sg h1{font-size:clamp(34px,4vw,52px)}.sg h2{font-size:clamp(26px,2.4vw,34px)}.sg h3{font-size:25px;margin-top:6px}
 .sg p{margin:12px 0;font-size:18px;line-height:1.55}
-.sg-top,.sg-help{display:grid;grid-template-columns:1.7fr 1fr;border-radius:26px;overflow:hidden;background:#e8f4ee;align-items:stretch}
-.sg-top>div,.sg-help>div{padding:clamp(24px,3vw,44px);align-self:center}
-.sg-top>img,.sg-help>img{width:100%;height:100%;min-height:0;max-height:345px;object-fit:cover}
+.sg-top,.sg-help{display:grid;grid-template-columns:1fr 240px;border-radius:26px;overflow:hidden;background:#e8f4ee;align-items:stretch}
+.sg-help>div{padding:clamp(24px,3vw,44px);align-self:center}
+.sg-help>img{width:100%;height:100%;min-height:0;max-height:345px;object-fit:cover}
 .sg-promises,.sg-tools,.sg-count,.sg-options,.sg-bar>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .sg-promises{margin:14px 0 22px;font-size:17px;gap:6px 22px}
 .sg-promises span:before{content:"✓";color:#00684f;font-weight:800;margin-right:8px}
 .sg button,.sg summary,.sg label,.sg select{cursor:pointer}
 .sg .sg-action,.sg .sg-link,.sg-more{display:inline-flex;justify-content:center;align-items:center;min-height:52px;padding:12px 22px;background:#ffa844;color:#182f25;border-radius:13px;font-weight:750;text-decoration:none}
-.sg .sg-action:hover{background:#ffbc69}.sg #modellen,.sg-faq{margin:40px 0}
-.sg-types,.sg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}
+.sg .sg-action:hover{background:#ffbc69}.sg-faq{margin:40px 0}
+.sg-types,.sg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}
 .sg-types button{display:flex;align-items:center;gap:12px;background:white;border-radius:16px;border:1px solid #cadbd4;padding:12px;font-weight:700;text-align:left;line-height:1.3}
 .sg-types img,.sg-types svg{width:clamp(42px,4vw,62px);height:60px;object-fit:contain;mix-blend-mode:multiply;flex:none}
 .sg small{display:block;color:#506960;font-size:16px;font-weight:500;line-height:1.45}
@@ -88,8 +83,8 @@ const sheet=`
 .sg-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .sg article{border:1px solid #dce7e1;border-radius:22px;display:flex;flex-direction:column;overflow:hidden;background:white}
 .sg-photo{background:radial-gradient(white,#f2f7f4);display:grid;place-items:center}
-.sg-photo img{width:100%;height:234px;object-fit:contain;mix-blend-mode:multiply}
-.sg-data{display:flex;flex-direction:column;align-items:stretch;flex:1;padding:22px 22px 10px}
+.sg-photo img{width:100%;height:194px;object-fit:contain;mix-blend-mode:multiply}
+.sg-data{display:flex;flex-direction:column;align-items:stretch;flex:1;padding:16px 20px 10px}
 .sg-data p{color:#40554e;flex:1}
 .sg-options{gap:6px;margin:6px 0;font-size:16px}
 .sg-options button{height:44px;min-width:40px;border:1px solid #bed3c9;border-radius:11px;font-weight:bold}
@@ -102,13 +97,65 @@ const sheet=`
 .sg-bar>div{justify-content:center;gap:22px}.sg dialog{margin:auto;border-radius:20px;width:min(680px,95vw);padding:22px;max-height:88dvh;color:#173c32;background:white}
 .sg dialog::backdrop{background:#082c2380}.sg-row{display:flex;align-items:center;gap:12px;border-top:1px solid #dce7e1;padding:16px 0}.sg-row img{width:74px}.sg-row div{flex:1}.sg-row p{font-size:16px;margin:5px 0}.sg-row button{font-size:26px;width:44px}
 .sg :focus-visible{outline:3px solid #1977ba;outline-offset:3px}
-@media(max-width:1020px){.sg-types,.sg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sg-tools input[type=search]{width:100%}}
+@media(max-width:1020px){.sg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sg-tools input[type=search]{width:100%}}
+.sg-top>div{padding:18px 28px;align-self:center}
+.sg-top h1{font-size:clamp(30px,3vw,40px)}
+.sg-top p{margin:5px 0}
+.sg-top>img{width:100%;height:100%;max-height:174px;object-fit:cover;object-position:50% 46%}
+.sg-promises{margin:6px 0 0}
+.sg-types{margin:16px 0 0}
+.sg-types button{padding:5px 18px;justify-content:center}
+.sg-types small{display:inline;margin-left:10px}
+.sg-types img,.sg-types svg{height:46px;width:46px}
+.sg-tools{padding:12px 0}
+.sg>.wide #modellen>.sg-count{margin:8px 0}
+.sg-grid{margin:8px 0 20px}
+.sg-toggle{display:none}
+.sg h3 a{color:inherit;text-decoration:none}
+.sg h3 a:hover{text-decoration:underline}
+@media(max-width:930px){
+ .sg-types small{display:block;margin:0}
+ .sg-types button{padding:6px;font-size:16px}
+ .sg-top{grid-template-columns:1fr 180px}
+ .sg-top>img{max-height:none;min-height:0}
+ .sg-top>div{padding:14px 18px}
+}
 @media(max-width:700px){
-.sg-top,.sg-help,.sg-grid{grid-template-columns:1fr}.sg-top>img{display:none}.sg-help>img{height:180px}.sg-top>div,.sg-help>div{padding:22px}.sg-top .sg-action,.sg-help .sg-action{width:100%}
-.sg-promises{display:grid}.sg-types{gap:8px}.sg-types button{flex-direction:column;gap:4px;text-align:center;padding:10px 3px;font-size:16px}.sg-types img,.sg-types svg{height:50px;width:56px}
-.sg-tools{gap:4px;padding-top:0}.sg-tools select{width:100%}.sg-photo img{height:202px}.sg-grid{gap:16px}
+.sg>.wide{width:calc(100% - 32px)}
+.sg-top,.sg-help,.sg-grid{grid-template-columns:1fr}
+.sg-top{background:none;display:block;border-radius:0}
+.sg-top>img,.sg-top .sg-promises{display:none}
+.sg-top>div{padding:0}
+.sg-top p{font-size:16px;line-height:1.35;margin:5px 0 12px}
+.sg-top h1{font-size:clamp(25px,6.8vw,32px)}
+.sg nav{font-size:14px;margin:6px 0 12px}
+.sg-help>img{height:180px}.sg-help>div{padding:22px}.sg-help .sg-action{width:100%}
+.sg-types{gap:6px;margin:8px 0}
+.sg-types button{flex-direction:column;justify-content:flex-start;gap:2px;text-align:center;padding:6px 2px;font-size:15px;line-height:1.25;border-radius:12px}
+.sg-types small{display:none}.sg-types img,.sg-types svg{height:34px;width:40px}
+.sg-toggle{display:block;width:100%;background:#eef6f2;color:#095a47;min-height:44px;border-radius:10px;font-weight:650;font-size:16px}
+.sg-tools[data-expanded=false]{display:none}
+.sg-tools{gap:4px;padding-top:8px}.sg-tools select{width:100%}
+.sg-grid{gap:0}
+.sg article{display:grid;grid-template-columns:minmax(0,30%) minmax(0,1fr);align-content:start;column-gap:14px;row-gap:7px;border:0;border-top:1px solid #d6e2dc;border-radius:0;padding:16px 0;overflow:visible}
+.sg-data{display:contents}
+.sg-photo{grid-area:1/1/5/2;align-self:start;border-radius:14px;overflow:hidden}
+.sg-photo img{width:100%;height:auto;aspect-ratio:4/5}
+.sg-data>small{grid-area:1/2;font-size:14px}
+.sg-data h3{grid-area:2/2;margin:0;font-size:21px;overflow-wrap:anywhere}
+.sg-data p{grid-area:3/2;margin:0;font-size:16px;line-height:1.4}
+.sg-cost{grid-area:4/2;margin:0;font-size:15px}
+.sg-cost strong{font-size:24px}
+.sg-cost .sg-selected{display:none}
+.sg-cost small{font-size:15px}
+.sg-options{grid-column:1/-1;justify-content:flex-start;margin:3px 0;gap:7px}
+.sg-options button{min-width:0;width:44px;flex-shrink:1}
+.sg-options span{width:30%;flex-shrink:1;text-align:center}
+.sg-data label{grid-area:6/1;margin:0;gap:4px;font-size:14px;flex-direction:column;line-height:1.15}
+.sg .sg-link{grid-area:6/2;min-height:48px;font-size:17px;padding:8px}
+.sg-help{margin:10px 0 22px}
 .sg-bar>div{gap:10px;width:96%;font-size:15px}.sg-bar .sg-action{padding:9px;min-height:46px}.sg-row img{display:none}
-.sg #modellen{margin-top:24px}.sg #modellen:before{display:block;content:"";scroll-margin-top:12px}
+
 .sg .sg-mobile{display:flex;position:sticky;bottom:10px;z-index:5;width:fit-content;margin:0 auto;padding:10px 20px;align-items:center;min-height:48px;border-radius:32px;background:#103e34;color:white;box-shadow:0 4px 16px #17372b33}
 }
 @media(min-width:701px){.sg-mobile{display:none}}
@@ -116,11 +163,11 @@ const sheet=`
 type Model=typeof models[number];
 const eur=(n:number)=>"€ "+new Intl.NumberFormat("nl-NL").format(n);
 const link=(d:Model)=>"https://oogvoororen.be/hoorapparaat/"+d.slug;
-const typeOf=(d:Model)=>d.family.startsWith("CROS")?3:/^(Silk|Insio|Active)/.test(d.family)?2:1;
+const typeOf=(d:Model)=>/^(Silk|Insio|Active)/.test(d.family)?2:1;
 const rechargeable=(d:Model)=>!d.family.startsWith("Insio IX");
-const types=["Alle modellen","Achter het oor","In het oor","CROS-zender"];
+const types=["Alle modellen","Achter het oor","In het oor"];
 const descriptions:Record<string,string>={
- "Pure Charge&Go MaX 3":"Ondersteunt gesprekken in groep en dempt plotselinge geluiden, zoals bestek dat op tafel valt.",
+ "Pure Charge&Go MaX 3":"Helpt bij groepsgesprekken en dempt plotselinge geluiden.",
  "Pure Charge&Go MaX 5":"Voor wisselende sprekers, met een apart luisterprogramma voor ruimtes met veel galm.",
  "Pure Charge&Go MaX 7":"De meeste ondersteuning binnen MaX voor groepsgesprekken, met automatische galmreductie.",
  "Pure Charge&Go MaX":"Voor wie gesprekken wil volgen aan een drukke tafel met wisselende sprekers.",
@@ -138,16 +185,17 @@ const descriptions:Record<string,string>={
  "Motion Charge&Go P IX":"Een krachtig model voor wie meer versterking nodig heeft.",
  "Motion Charge&Go SP IX":"De krachtigste Motion-uitvoering voor wie veel versterking nodig heeft."
 };
-const explain=(d:Model)=>descriptions[d.label]??descriptions[d.family]??(typeOf(d)===3?"Stuurt geluid van één kant naar een compatibel hoorapparaat aan uw andere oor.":"Een oplaadbaar hoorapparaat in de vorm van een draadloos oortje.");
+const explain=(d:Model)=>descriptions[d.label]??descriptions[d.family]??"Een oplaadbaar hoorapparaat in de vorm van een draadloos oortje.";
 const families=[...new Set(["Pure Charge&Go MaX","Silk Charge&Go IX","Active Mini IX","Pure Charge&Go IX",...models.map(d=>d.family)])];
 const compact=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]/g,"");
-const priceFloor=Math.min(...models.filter(d=>typeOf(d)!==3).map(d=>d.price));
-const categoryPhotos=[2,2,0,28];
+const priceFloor=Math.min(...models.map(d=>d.price));
+const categoryPhotos=[2,2,0];
 const faqItems=[["Wat is het verschil tussen Signia Silk en Pure?","Signia Silk is een compact in-het-oor-model. Pure is een toestel met een behuizing achter het oor en een luidspreker in het oor. Welk type geschikt is, hangt af van uw gehoor en voorkeuren."],["Zijn Signia hoorapparaten oplaadbaar?","Veel Signia-modellen zijn oplaadbaar, maar er zijn ook uitvoeringen met vervangbare batterijen. Gebruik het filter om oplaadbare toestellen te bekijken."],["Kan ik een Signia-hoorapparaat eerst proberen?","U kunt uw hoorapparaat 60 dagen vrijblijvend proberen. Een audioloog kan uitleggen hoe het proberen en aanpassen verloopt."],["Hoe kies ik tussen verschillende Signia-techniekniveaus?","Een hoger techniekniveau biedt doorgaans meer mogelijkheden voor complexe luisteromgevingen. Het is verstandig dit af te stemmen op uw gehoor en dagelijkse gebruik."],["Kan ik hulp krijgen bij het kiezen?","Ja. U kunt online een afspraak aanvragen. De afsprakenmedewerker neemt contact met u op om de afspraak te bespreken."]];
 
 export default function Selection(){
  const [kind,setKind]=useState(0),[power,setPower]=useState(false),[search,setSearch]=useState(""),[sort,setSort]=useState("default");
  const [picked,setPicked]=useState<Record<string,string>>({}),[compare,setCompare]=useState<Model[]>([]),[more,setMore]=useState(false);
+ const [filters,setFilters]=useState(false);
  const dialog=useRef<HTMLDialogElement>(null);
  const reset=()=>{setKind(0);setSearch("");setPower(false);setMore(false)};
  const matched=models.filter(d=>(!power||rechargeable(d))&&search.trim().toLowerCase().split(/\s+/).every(w=>compact("Signia "+d.label).includes(compact(w))));
@@ -165,17 +213,18 @@ export default function Selection(){
  <nav aria-label="Kruimelpad"><Link href="/experimenten/hoorapparaten-overzicht">Hoorapparaten</Link>　›　Signia</nav>
  <section className="sg-top">
  <div><h1>Signia hoorapparaten</h1>
- <p>Vanaf <strong>{eur(priceFloor)}</strong> per toestel, vóór een eventuele tegemoetkoming.</p>
+ <p>Vanaf <strong>{eur(priceFloor)}</strong> per toestel, vóór tegemoetkoming.</p>
  <div className="sg-promises"><span>60 dagen vrijblijvend proberen</span><span>5 jaar garantie</span></div>
- <a href="#afspraak" className="sg-action">Maak een afspraak →</a></div>
+ </div>
  <Image src={onEar} unoptimized priority alt="Zo zit de Signia Pure MaX achter het oor" width={800} height={800}/>
  </section>
- <section id="modellen">
- <h2>Hoe wilt u uw hoorapparaat dragen?</h2>
- <div className="sg-types">{types.map((t,i)=><button key={t} aria-pressed={kind===i} onClick={()=>{setKind(i);setMore(false)}}>
+ <section id="modellen" aria-label="Kies een hoorapparaat">
+
+ <div className="sg-types" role="group" aria-label="Draagwijze">{types.map((t,i)=><button key={t} aria-pressed={kind===i} onClick={()=>{setKind(i);setMore(false)}}>
  {i===0?<svg width="42" height="42" viewBox="0 0 42 42" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">{[4,23].flatMap(x=>[4,23].map(y=><rect key={x+":"+y} x={x} y={y} width="14" height="14" rx="4"/>))}</svg>:<Image unoptimized src={models[categoryPhotos[i]].img} alt="" width={68} height={68}/>}
  <span>{t}<small>{groups(i).length} {groups(i).length===1?"serie":"series"}</small></span></button>)}</div>
- <div className="sg-tools">
+ <button type="button" className="sg-toggle" aria-expanded={filters} aria-controls="sg-tools" onClick={()=>setFilters(!filters)}>Zoeken, filteren en sorteren {filters?"−":"+"}</button>
+ <div id="sg-tools" className="sg-tools" data-expanded={filters}>
  <input aria-label="Zoek een model" placeholder="Zoek bijv. Silk of MaX 7" type="search" value={search} onChange={e=>{setSearch(e.target.value);setMore(false)}}/>
  <label><input type="checkbox" checked={power} onChange={e=>{setPower(e.target.checked);setMore(false)}}/> Alleen oplaadbaar</label>
  <select aria-label="Sorteer op" value={sort} onChange={e=>setSort(e.target.value)}>
@@ -184,30 +233,30 @@ export default function Selection(){
  <div className="sg-count"><span role="status">{rows.length} {rows.length===1?"serie":"series"} · {rows.flat().length} uitvoeringen</span>
  {(kind!==0||power||search)&&<button onClick={reset}>Wis filters ×</button>}</div>
  <div className="sg-grid">
- {rows.length===0&&<p>Geen resultaten. Kies een ander type of wis uw filters.</p>}
+ {rows.length===0&&<p>{compact(search).includes("cros")?<a href="#cros" onClick={()=>document.getElementById("cros")?.setAttribute("open","")}>Lees wanneer een CROS-zender past bij uw hoorapparaat →</a>:"Geen resultaten. Kies een ander type of wis uw filters."}</p>}
  {rows.slice(0,more?undefined:6).map((group,i)=>{
  const first=group[0],d=group.find(x=>x.slug===picked[first.family])??first;
  const checked=compare.some(x=>x.slug===d.slug);
  return <Fragment key={d.family}><article>
- <a href={link(d)} className="sg-photo"><Image src={d.img} unoptimized alt={"Signia "+d.label} width={400} height={400}/></a>
+ <a href={link(d)} className="sg-photo"><Image priority={i===0} src={d.img} unoptimized alt={"Signia "+d.label} width={400} height={400}/></a>
  <div className="sg-data">
  <small>{types[typeOf(d)]} · {rechargeable(d)?"Oplaadbaar":"Batterij"}</small>
- <h3>{d.family}</h3>
+ <h3><a href={link(d)}>{group.length===1?d.label:d.family}</a></h3>
  <p>{explain(d)}</p>
- {group.length>1&&<div role="group" aria-label={"Uitvoering "+d.family} className="sg-options">Niveau {group.map(x=><button key={x.slug} aria-pressed={x.slug===d.slug} onClick={()=>setPicked({...picked,[d.family]:x.slug})}>{x.level}</button>)}</div>}
+ {group.length>1&&<div role="group" aria-label={"Uitvoering "+d.family} className="sg-options"><span>Niveau</span>{group.map(x=><button key={x.slug} aria-pressed={x.slug===d.slug} onClick={()=>setPicked({...picked,[d.family]:x.slug})}>{x.level}</button>)}</div>}
  <div className="sg-cost" aria-live="polite">
- <small>{d.label}</small>
+ <small className="sg-selected">{d.label}</small>
  <strong>{eur(d.price)}</strong> per toestel
  {d.rating&&<small>★ {d.rating.replace(" / "," uit ")}</small>}</div>
- <a className="sg-link" href={link(d)}>Bekijk toestel en prijs →</a>
+ <a className="sg-link" href={link(d)}>Bekijk toestel →</a>
  <label><input type="checkbox" checked={checked} disabled={!checked&&compare.length>=3} onChange={()=>toggle(d)}/> Vergelijken</label>
  </div></article>{i===Math.min(rows.length,3)-1&&help}</Fragment>
  })}
  </div>
  {rows.length>6&&!more&&<button className="sg-more" onClick={()=>setMore(true)}>Bekijk alle {rows.length} series ↓</button>}
- {compare.length===0&&<a href="#modellen" className="sg-mobile">Filteren en sorteren ↑</a>}
+ {compare.length===0&&<a href="#modellen" className="sg-mobile" onClick={()=>setFilters(true)}>Filteren en sorteren ↑</a>}
  </section>
- <section className="sg-faq"><h2>Veelgestelde vragen over Signia</h2><details id="prix"><summary>Hoe lees ik de prijs per hoorapparaat?</summary><p>De prijs geldt voor één toestel op het gekozen niveau. Een eventuele tegemoetkoming van uw mutualiteit is nog niet afgetrokken. Selecteer een toestel voor de prijsberekening.</p></details>{faqItems.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
+ <section className="sg-faq"><h2>Veelgestelde vragen over Signia</h2><details id="cros"><summary>Wanneer komt een CROS-zender in beeld?</summary><p>Een CROS-zender stuurt geluid van de ene kant naar een hoorapparaat aan uw andere oor. Uw audioloog kan dit met u bespreken als u aan één kant nauwelijks of niets hoort. Welk type zender past, hangt af van het hoorapparaat aan uw andere oor.</p><a className="underline" href="#afspraak">Vraag advies aan een audioloog →</a></details><details id="prix"><summary>Hoe lees ik de prijs per hoorapparaat?</summary><p>De prijs geldt voor één toestel op het gekozen niveau. Een eventuele tegemoetkoming van uw mutualiteit is nog niet afgetrokken. Selecteer een toestel voor de prijsberekening.</p></details>{faqItems.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
  </div>
  <section className="cro-signia-appointment" id="afspraak"><div className="wide cro-signia-appointment-grid"><div id="rendezvous"><h2>Persoonlijk advies over Signia</h2><p>Een audioloog helpt u kiezen op basis van uw gehoor, dagelijkse situaties en budget. Wij bellen u om de afspraak te plannen.</p>{chosen&&<p>Uw selectie: {chosen}</p>}</div><div className="cro-signia-form"><CompactAppointmentForm interest={chosen||"Signia hoorapparaten"}/></div></div></section>
  {compare.length>0&&<div className="sg-bar"><div className="wide"><span>{compare.length} van 3</span><button onClick={()=>setCompare([])}>Wissen</button><button className="sg-action" onClick={()=>dialog.current?.showModal()}>{compare.length===1?"Bekijk selectie":"Vergelijk nu"} →</button></div></div>}
