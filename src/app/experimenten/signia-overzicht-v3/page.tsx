@@ -181,7 +181,8 @@ export default function Selection(){
  <div className="sg-grid">
  {rows.length===0&&<p>{compact(search).includes("cros")?<>{crosText} <a className="underline" href="#afspraak">Vraag advies →</a></>:"Geen resultaten. Kies een ander type of wis uw filters."}</p>}
  {rows.slice(0,more?undefined:6).map((group,i)=>{
- const d=group[0],multi=group.length>1;
+ const cheapest=group[0],multi=group.length>1;
+ const d=cheapest.family==="Pure Charge&Go MaX" ? (group.find(model=>model.level==="7") ?? cheapest) : cheapest;
  const checked=compare.some(x=>x.slug===d.slug);
  return <Fragment key={d.family}><article>
  <a href={link(d)} className="sg-photo"><Image priority={i===0} src={d.img} unoptimized alt={"Signia "+d.label} width={400} height={400}/></a>
@@ -190,8 +191,8 @@ export default function Selection(){
  <h3><a href={link(d)}>{group.length===1?d.label:d.family}</a></h3>
  <p>{multi?descriptions[d.family]??explain(d):explain(d)}</p>
  <div className="sg-cost" aria-live="polite">
- {multi&&"Vanaf "}<strong>{eur(d.price)}</strong> per toestel
- <a href="#prijsuitleg" className="sg-net">{multi?"Vanaf ":""}{net(d)} na tegemoetkoming (65+)*</a>
+ {multi&&"Vanaf "}<strong>{eur(cheapest.price)}</strong> per toestel
+ <a href="#prijsuitleg" className="sg-net">{multi?"Vanaf ":""}{net(cheapest)} na tegemoetkoming (65+)*</a>
  </div>
  <a className="sg-link" href={link(d)}>{multi?"Bekijk "+group.length+" uitvoeringen":"Bekijk toestel"} →</a>
  <label><input type="checkbox" checked={checked} disabled={!checked&&compare.length>=3} onChange={()=>toggle(d)}/> Vergelijken</label>

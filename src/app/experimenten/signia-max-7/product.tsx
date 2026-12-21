@@ -54,6 +54,10 @@ export function MaxProduct({country,level}:{country:"BE"|"NL";level:string}){
  const maxName="Signia "+device.label;
  const liveProduct=(be?"https://oogvoororen.be/hoorapparaat/":"https://oogvoororen.nl/hoortoestel/")+device.slug;
  const [rating,reviews]=device.rating.split(" / ");
+ const starsOutOfFive=Number(rating.replace(",","."))/2;
+ const stars=<span role="img" aria-label={starsOutOfFive.toLocaleString("nl-NL")+" van 5 sterren"} style={{display:"inline-block",position:"relative",color:"#cddbd6",fontSize:21,lineHeight:1.2,whiteSpace:"nowrap",verticalAlign:"middle"}}>
+  ★★★★★<span aria-hidden="true" style={{position:"absolute",inset:0,width:starsOutOfFive*20+"%",overflow:"hidden",color:"#c37a00"}}>★★★★★</span>
+ </span>;
  const profession=be?"audioloog":"audicien";
  const product=be?"hoorapparaat":"hoortoestel";
  return <><ProductSiteHeader country={country} productName={maxName} brand={{name:"Signia",href:be?"/experimenten/signia-overzicht-v3":"https://oogvoororen.nl/hoortoestellen/signia"}}/><main className="wide cro-complete-page" id="main-content">
@@ -109,12 +113,12 @@ export function MaxProduct({country,level}:{country:"BE"|"NL";level:string}){
   <section id="max-hero" aria-labelledby="max-title">
    <div className="max-heading">
     <h1 id="max-title">{maxName}</h1>
-    <a className="max-rating" href="#reviews"><span aria-hidden="true">★</span><strong>{rating} / 10</strong><u>{reviews.replace("reviews","beoordelingen")}</u></a>
+    <a className="max-rating" href="#reviews">{stars}<u>{reviews.replace("reviews","beoordelingen")}</u></a>
    </div>
    <Gallery name={maxName}/>
    <div className="max-offer">
     <div className="max-versions" role="group" aria-label="Kies uw MaX-uitvoering">
-     {comparison.slice().reverse().map(x=><Link key={x.name} href={x.href} scroll={false} aria-current={x.name===current.name?"page":undefined}>
+     {comparison.map(x=><Link key={x.name} href={x.href} scroll={false} aria-current={x.name===current.name?"page":undefined}>
       <strong>{x.name}</strong><small>{labels[x.device.level]}</small><span>{euros(x.price)}</span>
      </Link>)}
     </div>
@@ -144,11 +148,11 @@ export function MaxProduct({country,level}:{country:"BE"|"NL";level:string}){
    </div>
   </section>
   <section className="cro-complete-reviews-section" id="reviews">
-   {level==="7"?<ProductReviews source={{
+   {level==="7"?<ProductReviews summaryStars={stars} source={{
     productName:maxName, average:9.7, scale:10, count:32, url:liveProduct+"#reviews",
     summary:"In de uitgelichte review noemt Jan het heldere geluid, de prettige bediening en de begeleiding bij het aanmeten. Hij noemt ook dat hij de klankkleur niet in de app kon regelen.",
     samples:[{id:1,name:"Jan",rating:10,date:"16 november 2026",topic:"Geluidskwaliteit en bediening",text:"Op een prettige manier fantastische hoortoestellen aanschaffen"}],
-   }}/>:<><h2>Ervaringen met de {current.name}</h2><a className="cro-complete-textlink" href={liveProduct+"#reviews"}>★ {rating} / 10 · Lees {reviews} →</a></>}
+   }}/>:<><h2>Ervaringen met de {current.name}</h2><a className="cro-complete-textlink" href={liveProduct+"#reviews"}>{stars} Lees {reviews.replace("reviews","beoordelingen")} →</a></>}
   </section>
   <section className="cro-complete-section cro-complete-service"><div><p className="eyebrow">Waarom Oogvoororen?</p><h2>Probeer het toestel in uw eigen omgeving</h2><ol className="cro-complete-steps"><li><span>1</span><p>Plan een hoortest en adviesgesprek, aan huis of in een hoorcentrum.</p></li><li><span>2</span><p>Vergelijk samen {be?"hoorapparaten":"hoortoestellen"} en technologieniveaus.</p></li><li><span>3</span><p>Probeer uw keuze vrijblijvend uit in gesprekken die voor u tellen.</p></li></ol><a href="#afspraak" className="cro-complete-textlink">Vraag persoonlijk hooradvies aan →</a></div><Image src="/images/audicien-aan-huis/advies-aan-huis.webp" alt={"Een "+profession+" bespreekt een "+product+" tijdens een adviesgesprek"} width={760} height={510}/></section>
   <section className="cro-complete-section" id="prijs"><p className="eyebrow">Prijs en {be?"tegemoetkoming":"vergoeding"}</p><h2>Wat kost de Signia {current.name}?</h2><PriceChoice price={price} be={be}/></section>
