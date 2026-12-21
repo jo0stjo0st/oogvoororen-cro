@@ -164,9 +164,14 @@ const sheet=`
 .sg-help{margin:10px 0 22px}
 .sg-bar>div{gap:10px;width:96%;font-size:15px}.sg-bar .sg-action{padding:9px;min-height:46px}.sg-row img{display:none}
 
-.sg .sg-mobile{display:flex;position:sticky;bottom:10px;z-index:5;width:fit-content;margin:0 auto;padding:10px 20px;align-items:center;min-height:48px;border-radius:32px;background:#103e34;color:white;box-shadow:0 4px 16px #17372b33}
+.sg-filter-wrap{position:sticky;top:0;z-index:6;background:white;padding:5px 0}
+.sg-filter-wrap:has(input:focus){position:relative}
+.sg article,.sg button,.sg a,.sg input{scroll-margin-block:72px}
+.sg-types button{font-size:clamp(13px,3.8vw,16px)}
+
+.sg .sg-data .sg-link{min-height:48px}
+.sg .sg-data label{min-height:48px}
 }
-@media(min-width:701px){.sg-mobile{display:none}}
 `;
 type Model=typeof models[number];
 const eur=(n:number)=>"€ "+new Intl.NumberFormat("nl-NL").format(n);
@@ -232,13 +237,13 @@ export default function Selection(){
  <div className="sg-types" role="group" aria-label="Draagwijze">{types.map((t,i)=><button key={t} aria-pressed={kind===i} onClick={()=>{setKind(i);setMore(false)}}>
  {i===0?<svg width="42" height="42" viewBox="0 0 42 42" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">{[4,23].flatMap(x=>[4,23].map(y=><rect key={x+":"+y} x={x} y={y} width="14" height="14" rx="4"/>))}</svg>:<Image unoptimized src={models[categoryPhotos[i]].img} alt="" width={68} height={68}/>}
  <span>{t}<small>{groups(i).length} {groups(i).length===1?"serie":"series"}</small></span></button>)}</div>
- <button type="button" className="sg-toggle" aria-expanded={filters} aria-controls="sg-tools" onClick={()=>setFilters(!filters)}>Zoeken, filteren en sorteren {filters?"−":"+"}</button>
+ <div className="sg-filter-wrap"><button type="button" className="sg-toggle" aria-expanded={filters} aria-controls="sg-tools" onClick={()=>setFilters(!filters)}>Zoeken, filteren en sorteren {filters?"−":"+"}</button>
  <div id="sg-tools" className="sg-tools" data-expanded={filters}>
  <input aria-label="Zoek een model" placeholder="Zoek bijv. Silk of MaX 7" type="search" value={search} onChange={e=>{setSearch(e.target.value);setMore(false)}}/>
  <label><input type="checkbox" checked={power} onChange={e=>{setPower(e.target.checked);setMore(false)}}/> Alleen oplaadbaar</label>
  <select aria-label="Sorteer op" value={sort} onChange={e=>setSort(e.target.value)}>
  <option value="default">Standaardvolgorde</option><option value="low">Vanafprijs: laag naar hoog</option><option value="high">Vanafprijs: hoog naar laag</option><option value="az">Naam: A tot Z</option></select>
- </div>
+ </div></div>
  <div className="sg-count"><span role="status">{rows.length} {rows.length===1?"serie":"series"} · {rows.flat().length} uitvoeringen</span>
  {(kind!==0||power||search)&&<button onClick={reset}>Wis filters ×</button>}</div>
  <div className="sg-grid">
@@ -263,7 +268,7 @@ export default function Selection(){
  })}
  </div>
  {rows.length>6&&!more&&<button className="sg-more" onClick={()=>setMore(true)}>Bekijk alle {rows.length} series ↓</button>}
- {compare.length===0&&rows.length>1&&<a href="#modellen" className="sg-mobile" onClick={()=>setFilters(true)}>Filteren en sorteren ↑</a>}
+
  </section>
  <section className="sg-faq"><h2>Veelgestelde vragen over Signia</h2><details id="cros"><summary>Wanneer komt een CROS-zender in beeld?</summary><p>{crosText}</p><a className="underline" href="#afspraak">Vraag advies aan een audioloog →</a></details><details id="prix"><summary>Hoe lees ik de prijs per hoorapparaat?</summary><p>De prijs geldt voor één toestel op het gekozen niveau. Een eventuele tegemoetkoming van uw mutualiteit is nog niet afgetrokken. Selecteer een toestel voor de prijsberekening.</p></details>{faqItems.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
  </div>
