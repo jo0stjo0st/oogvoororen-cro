@@ -1,0 +1,59 @@
+"use client";
+
+import {CompactAppointmentForm} from "@/features/appointments/compact-form";
+import {useRouter} from "next/navigation";
+import {useState} from "react";
+import {ProductSiteHeader,ProductSiteFooter} from "@/components/product-site-shell";
+import Image from "next/image";
+import {logos,products,type Item} from "./products";
+import {allowance,conditions} from "../signia-overzicht-v3/catalog";
+
+function Photo({p}:{p:Item}){return <a href={p.href} aria-label={p.name}><Image unoptimized className="mx-photo" src={p.img} alt={p.name} width={320} height={260}/></a>}
+function Price({p}:{p:Item}){return <div className="mx-net">{euro(p.price-allowance(1))} na tegemoetkoming (65+)*</div>}
+
+const listPhotos:Record<string,string>={allround:"photo-1519389950473-47ba0277781c",sociaal:"photo-1529156069898-49953e39b3ac",muziek:"photo-1516280440614-37939bbacd81",natuur:"photo-1441974231531-c6227db76b6e",sport:"photo-1530549387789-4c1017266635",gadget:"photo-1519389950473-47ba0277781c",discreet:"photo-1534528741775-53994a69daeb",charge:"photo-1500375592092-40eb2168fd21"};
+
+const listDescriptions:Record<string,string>={allround:"Voor elke dag",sociaal:"Gesprekken verstaan",muziek:"Genieten van muziek",natuur:"Geluiden buiten",sport:"Tijdens bewegen",gadget:"Slimme functies",discreet:"Zo min mogelijk zichtbaar",charge:"Met oplader"};
+import {lists,count,base} from "./selection-data";
+const euro=(n:number)=>new Intl.NumberFormat("nl-BE",{style:"currency",currency:"EUR"}).format(n);
+export default function Landing(){
+ const router=useRouter();
+ const [query,setQuery]=useState(""),[faqOpen,setFaqOpen]=useState<number|null>(0);
+ const open=(params:Record<string,string>={})=>router.push(base+"?"+new URLSearchParams(Object.keys(params).length?params:{aanbod:"alle"}));
+ return <><ProductSiteHeader/><main className="cro-cat"><style>{`.cro-cat .mx-find{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+.mx-find input,.mx-find button{min-height:50px;border-radius:12px;padding:10px 16px;font-size:17px}
+.mx-find input{background:#fff;border:1px solid #8daea4;flex:1;min-width:0;width:100%}
+.mx-find button{background:#00664f;color:white;font-weight:650;cursor:pointer}
+.cro-cat .cro-cat-brand-grid button .cro-cat-brand-logo{background:white;border-radius:10px;display:grid;place-items:center;height:68px;width:100%;padding:10px}
+.cro-cat-brand-logo img{max-width:100%;width:128px;height:46px;object-fit:contain}
+.cro-cat .cro-cat-product-image,.cro-cat .cro-cat-featured-visual{background:white;display:grid;place-items:center}
+.cro-cat .mx-photo{display:block;width:100%;height:174px;object-fit:contain;mix-blend-mode:multiply}
+.cro-cat .cro-cat-product-image .mx-photo{height:142px}
+.cro-cat .mx-net{color:#00644d;font-size:16px;line-height:1.4;margin:5px 0 12px}
+.cro-cat .cro-cat-product-info h3 a{color:inherit;text-decoration:none}
+.cro-cat .cro-cat-product-info h3 a:hover{text-decoration:underline}
+.cro-cat .mx-back{font-weight:650;color:#00644d;padding:12px 0;cursor:pointer}
+.cro-cat .cro-cat-brand-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){
+.cro-cat .cro-cat-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cro-cat .cro-cat-product{display:grid;grid-template-columns:30% minmax(0,1fr);gap:10px 14px;padding:14px}
+.cro-cat .cro-cat-product-image{grid-area:1/1;min-height:0;height:auto;align-self:start;padding:0}
+.cro-cat .cro-cat-product-image .mx-photo{height:110px}
+.cro-cat .cro-cat-product-info{grid-area:1/2;padding:0}
+.cro-cat .cro-cat-product-price{grid-area:2/2;display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:0;border:0}
+.cro-cat .cro-cat-product-info h3{font-size:19px;line-height:1.25}
+.cro-cat .cro-cat-product-price .cro-cat-product-primary{font-size:16px;padding:12px 5px;text-align:center}
+.cro-cat .cro-cat-product-secondary,.cro-cat .cro-cat-product-image small{display:none}
+.mx-find input{flex-basis:100%}
+.mx-find button{width:100%}
+}.cro-cat .cro-cat-brand-grid button>span:last-child{display:flex;align-items:center;justify-content:center;gap:8px;font-size:18px;line-height:1.3;font-weight:650;color:#00634c;min-height:48px;letter-spacing:normal}
+.cro-cat .cro-cat-brand-grid button{padding:12px 8px;cursor:pointer}
+.cro-cat .cro-cat-brand-grid button:is(:hover,:focus-visible){border-color:#008366;box-shadow:0 3px 14px #00583e16}
+@media(max-width:520px){.cro-cat .cro-cat-brand-grid button>span:last-child{font-size:17px;flex-wrap:wrap;gap:3px}.cro-cat .cro-cat-brand-grid button>span:last-child span{display:none}}
+`}</style>
+
+{<section className="wide cro-cat-landing-head"><div><p className="eyebrow">Alle merken en prijzen</p><h1>Welk hoorapparaat past bij u?</h1><p>Vergelijk {count} hoorapparaten van {Object.keys(logos).length} merken.</p><form className="mx-find" onSubmit={e=>{e.preventDefault();open(query.trim()?{zoek:query.trim()}:{})}}><input type="search" value={query} onChange={e=>setQuery(e.target.value)} aria-label="Zoek op merk of model" placeholder="Zoek op merk of model"/><button>{query?"Zoeken":"Bekijk alle toestellen"} →</button></form></div><a className="cro-cat-all-button" href="#catalogus-afspraak">Maak een afspraak →</a></section>}
+{<section className="wide cro-cat-shortcuts"><div className="cro-cat-shortcuts-head"><div><p className="eyebrow">Toplijsten</p><h2>Wat vindt u belangrijk?</h2><p>Kies een situatie die bij u past. Zo ontdekt u eenvoudig toestellen die het bekijken waard zijn.</p></div><button onClick={()=>{open()}}>Alle hoorapparaten →</button></div><div className="cro-cat-toplists">{lists.map(([id,name])=><button key={id} onClick={()=>open({toplijst:id})}><span className="cro-cat-shortcut-photo" style={{backgroundImage:`linear-gradient(180deg,transparent 35%,rgba(9,48,29,.65)),url(${id==="charge"?products[0].img:"https://images.unsplash.com/"+listPhotos[id]+"?auto=format&fit=crop&w=480&q=75"})`}} aria-hidden="true"></span><strong>{name}</strong><small>{listDescriptions[id]}</small><span className="cro-cat-shortcut-arrow">→</span></button>)}</div></section>}
+{<><section className="wide cro-cat-landing-brands"><div className="cro-cat-landing-section-title"><div><p className="eyebrow">Al een voorkeur?</p><h2>Bekijk hoorapparaten per merk</h2></div><button onClick={()=>{open()}}>Alle merken →</button></div><div className="cro-cat-brand-grid">{["Oticon","Phonak","Signia","ReSound","Starkey","Audio Service","Bernafon","Unitron"].map(b=><button key={b} onClick={()=>{open({merk:b})}}><span className="cro-cat-brand-logo"><Image unoptimized src={logos[b]} alt={b} width={128} height={46}/></span><span>Bekijk toestellen <span aria-hidden="true">→</span></span></button>)}</div></section><section className="wide cro-cat-featured"><div className="cro-cat-landing-section-title"><div><p className="eyebrow">Uitgelicht</p><h2>Drie hoorapparaten uit ons aanbod</h2></div><button onClick={()=>{open()}}>Bekijk het assortiment →</button></div><div className="cro-cat-featured-grid">{[products[0],products[3],products[1]].map(p=><article key={p.name}><div className="cro-cat-featured-visual"><Photo p={p}/></div><div className="cro-cat-featured-info"><small>{p.brand}</small><h3>{p.name}</h3><p><strong>{euro(p.price)}</strong> per toestel</p><Price p={p}/><a href={p.href}>Bekijk dit toestel →</a></div></article>)}</div><p className="cro-cat-featured-note">* Indicatie per toestel voor één oor. {conditions}</p></section><section className="wide cro-cat-guided"><div className="cro-cat-guided-art" role="img" aria-label="Persoonlijk advies over hoorapparaten"></div><div className="cro-cat-guided-copy"><p className="eyebrow">Samen met een audioloog kiezen</p><h2>Welk hoorapparaat past bij u?</h2><p>U hoeft dat niet alleen uit te zoeken. Tijdens een afspraak bespreken we uw gehoor, wensen en budget. We helpen u de juiste toestellen vergelijken.</p><div className="cro-cat-guided-actions"><a className="cro-cat-guided-phone" href="#catalogus-afspraak">Maak een afspraak</a><span>Of <a href="tel:+3214480179">bel onze afsprakenlijn</a></span></div><small>Vraag uw afspraak ook 's avonds eenvoudig online aan.</small></div></section><section className="wide cro-cat-guidance"><div className="cro-cat-landing-section-title"><div><p className="eyebrow">Keuzeadvies</p><h2>Handig om te weten voordat u kiest</h2></div><a href="https://oogvoororen.be/blog">Alle artikelen →</a></div><div className="cro-cat-guidance-grid"><a href="https://oogvoororen.be/blog/hoorapparaten/hoe-kies-ik-een-geschikt-gehoorapparaat"><span className="cro-cat-guidance-photo" style={{backgroundImage:"url(https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=600&q=75)"}}></span><strong>Hoe kies ik een geschikt hoorapparaat?</strong><span>Gehoorverlies, levensstijl en budget uitgelegd →</span></a><a href="https://oogvoororen.be/hoorapparaten/oplaadbaar"><span className="cro-cat-guidance-photo" style={{backgroundImage:"url(https://images.unsplash.com/photo-1603891128711-11b4b03bb138?auto=format&fit=crop&w=600&q=75)"}}></span><strong>Oplaadbaar of met batterijen?</strong><span>Bekijk oplaadbare toestellen →</span></a><a href="https://oogvoororen.be/hoorapparaten/bluetooth"><span className="cro-cat-guidance-photo" style={{backgroundImage:"url(https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=75)"}}></span><strong>Hoorapparaten met Bluetooth</strong><span>Verbinden met telefoon en andere apparaten →</span></a></div></section><section className="wide cro-cat-landing-faq"><div className="cro-cat-landing-section-title"><div><p className="eyebrow">Veelgestelde vragen</p><h2>Vragen over hoorapparaten</h2></div></div><div className="cro-house-faq">{[["Welk hoorapparaat past het beste bij mij?","Dat hangt af van uw gehoorverlies, uw dagelijkse luisteromgevingen en uw persoonlijke wensen. Een audioloog helpt u geschikte modellen te vergelijken."],["Wat is het verschil tussen een toestel in en achter het oor?","Bij een in-het-oor-toestel zit de behuizing in de gehoorgang of oorschelp. Een achter-het-oor-toestel zit achter uw oor en geeft het geluid door aan het oor. Welk type geschikt is, hangt onder meer af van uw gehoor."],["Kan ik een hoorapparaat eerst uitproberen?","Ja, bij Oogvoororen kunt u hoorapparaten vrijblijvend uitproberen. De audioloog bespreekt met u hoe de proefperiode verloopt."],["Zijn er hoorapparaten met een tegemoetkoming?","Voor bepaalde hoorapparaten is onder voorwaarden een tegemoetkoming via de mutualiteit mogelijk. De audioloog kan uw situatie en mogelijkheden toelichten."],["Moet ik zelf al een toestel kiezen voor mijn afspraak?","Nee. U kunt een afspraak maken zonder een merk of model te kiezen. Samen met de audioloog bespreekt u de mogelijkheden."]].map(([q,answer],i)=><div className="cro-house-faq-item" key={q}><button type="button" aria-expanded={faqOpen===i} onClick={()=>setFaqOpen(faqOpen===i?null:i)}>{q}<span>{faqOpen===i?"−":"+"}</span></button>{faqOpen===i&&<p>{answer}</p>}</div>)}</div></section><section className="cro-cat-appointment" id="catalogus-afspraak"><div className="wide cro-cat-appointment-grid"><div><p className="eyebrow">Persoonlijk hooradvies</p><h2>Maak een afspraak met een audioloog</h2><p>Laat uw gegevens achter. Onze afsprakenmedewerker belt u om uw wensen en de afspraak te bespreken. U hoeft vooraf nog geen hoorapparaat te kiezen.</p><p>Ook buiten de telefonische openingstijden kunt u het formulier invullen.</p></div><div className="cro-house-form"><h3>Vraag uw afspraak aan</h3><CompactAppointmentForm interest="hoorapparaten-keuzeadvies"/></div></div></section><section className="wide cro-cat-landing-bottom"><div><h2>Liever zelf alle toestellen vergelijken?</h2><p>Bekijk het volledige assortiment en verfijn uw keuze met filters.</p></div><button onClick={()=>{open()}}>Bekijk alle hoorapparaten →</button></section></>}
+</main><ProductSiteFooter/></>;
+}
