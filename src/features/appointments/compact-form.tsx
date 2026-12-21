@@ -24,7 +24,7 @@ export function CompactAppointmentForm({interest,locale="nl",country="BE"}:{inte
   <label>{fr?"Téléphone":"Telefoonnummer"}<input name="phone" required type="tel" placeholder={nl ? "06 12345678" : "0470 12 34 56"} autoComplete="off" aria-invalid={Boolean(error)}/></label>
   {error&&<p role="alert" className="form-error">{error}</p>}
   <label>{fr?"Code postal":"Postcode"}<input name="postcode" required inputMode={nl ? "text" : "numeric"} pattern={nl ? "[1-9][0-9]{3}\\s?[A-Za-z]{2}" : "[1-9][0-9]{3}"} maxLength={nl ? 7 : 4} placeholder={nl ? "1234 AB" : "2222"} autoComplete="off"/></label>
-  <p className="cro-compact-help">{fr?"Votre code postal nous permet de trouver un audiologue ou un centre auditif adapté. Nous discuterons de vos préférences par téléphone.":"Met uw postcode kunnen we u koppelen aan de juiste audicien of vestiging. Uw voorkeur bespreken we telefonisch."}</p>
+  <p className="cro-compact-help">{fr?"Votre code postal nous permet de trouver un audiologue ou un centre auditif adapté. Nous discuterons de vos préférences par téléphone.":!nl?"Met uw postcode kunnen we u koppelen aan de juiste audioloog of vestiging. Uw voorkeur bespreken we telefonisch.":"Met uw postcode kunnen we u koppelen aan de juiste audicien of vestiging. Uw voorkeur bespreken we telefonisch."}</p>
   <button className="cro-sticky-button" type="submit">{fr?"Demander un conseil auditif personnalisé":"Vraag persoonlijk hooradvies aan"}</button>
   <p className="cro-compact-privacy">{fr?"Sans obligation d’achat. Démonstration uniquement : aucune donnée n’est envoyée ou enregistrée.":"Geen aankoopverplichting. Dit is een demo; gegevens worden niet verzonden of opgeslagen."}</p>
  </form>;

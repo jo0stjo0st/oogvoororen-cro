@@ -23,10 +23,10 @@ export function MaxFooter(){
  </div></div></footer>;
 }
 
-export function Appointment({interest=maxName}:{interest?:string}){
+export function Appointment({interest=maxName,country="NL",url=liveProduct}:{interest?:string;country?:"NL"|"BE";url?:string}){
  return <section id="afspraak" className="cro-complete-section cro-complete-appointment">
-  <div><p className="eyebrow">Persoonlijk hooradvies</p><h2>Ervaar de Signia MaX tijdens een vrijblijvende proef</h2><p>Vertel uw audicien in welke situaties u beter wilt verstaan. Samen bespreekt u de pasvorm, mogelijkheden en welk MaX-niveau bij u past.</p><a className="cro-complete-cta" href={liveProduct}>Vraag een afspraak aan bij Oogvoororen →</a></div>
-  <div className="cro-complete-form"><h3>Voorbeeld van het afspraakformulier</h3><CompactAppointmentForm country="NL" interest={interest}/></div>
+  <div><p className="eyebrow">Persoonlijk hooradvies</p><h2>Ervaar de Signia MaX tijdens een vrijblijvende proef</h2><p>Vertel uw {country==="BE"?"audioloog":"audicien"} in welke situaties u beter wilt verstaan. Samen bespreekt u de pasvorm, mogelijkheden en welk MaX-niveau bij u past.</p><a className="cro-complete-cta" href={url}>Vraag een afspraak aan bij Oogvoororen →</a></div>
+  <div className="cro-complete-form"><h3>Voorbeeld van het afspraakformulier</h3><CompactAppointmentForm country={country} interest={interest}/></div>
  </section>;
 }
 

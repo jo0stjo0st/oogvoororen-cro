@@ -1,4 +1,5 @@
 "use client";
+import {allowance,conditions,money} from "../signia-overzicht-v3/catalog";
 import Image from "next/image";
 import {useEffect, useState} from "react";
 import {cdn, euros, maxName, onEar, packshot, type Mode} from "@/features/products/signia-max";
@@ -13,7 +14,7 @@ const colors = [
  ["Rose Gold", "#b68782", "7XZesH5tqx4oZis5lZ5c2eEyYPe4IdO66JCGsSBZ10.jpg"], ["Titanium Grey", "#808080", "mwN0htG4OuM1RRlBLm8nGikmaCxFqULYQnMROvm0Pe.jpg"],
 ];
 
-export function Gallery(){
+export function Gallery({name:deviceName=maxName}:{name?:string}={}){
  const [selected,setSelected]=useState(0);
  const [view,setView]=useState<"set" | "device" | "worn">("set");
  const worn=view==="worn";
@@ -22,10 +23,10 @@ export function Gallery(){
   <div className="cro-complete-packshot">
    {view==="set" ? (
     <div className="grid w-full max-w-[470px] grid-cols-[2fr_3fr] items-end" aria-label="Hoortoestel naast de meegeleverde oplader" role="group">
-     <Image unoptimized priority src={photo ? cdn+"products/9816/"+photo : packshot} width={600} height={600} alt={maxName+" in "+name} className="w-full scale-[1.25] mix-blend-multiply"/>
+     <Image unoptimized priority src={photo ? cdn+"products/9816/"+photo : packshot} width={600} height={600} alt={deviceName+" in "+name} className="w-full scale-[1.25] mix-blend-multiply"/>
      <Image unoptimized priority src={charger} width={400} height={400} alt="Desktop Charger Pure 2.0 met hoortoestellen" className="w-full mix-blend-multiply"/>
     </div>
-   ) : <Image unoptimized src={worn ? onEar : photo ? cdn+"products/9816/"+photo : packshot} width={600} height={600} alt={worn ? maxName+" achter het oor" : maxName+" in "+name}/>}
+   ) : <Image unoptimized src={worn ? onEar : photo ? cdn+"products/9816/"+photo : packshot} width={600} height={600} alt={worn ? deviceName+" achter het oor" : deviceName+" in "+name}/>}
   </div>
   <div className={styles.sceneControls} role="group" aria-label="Productweergave">
    <button type="button" aria-pressed={view==="set"} onClick={()=>setView("set")}>Toestel + lader</button>
@@ -39,17 +40,17 @@ export function Gallery(){
  </div>;
 }
 
-export function PriceChoice(){
+export function PriceChoice({price=2245,be=false}:{price?:number;be?:boolean}={}){
  const [count,setCount]=useState(1);
  return <div className="cro-complete-calc">
-  <div className="cro-complete-calc-controls"><fieldset><legend>Aantal hoortoestellen</legend>{[1,2].map(n=><button type="button" key={n} aria-pressed={count===n} onClick={()=>setCount(n)}>{n===1?"Eén":"Twee"}</button>)}</fieldset>
-  <p>De getoonde all-inprijs is de toestelprijs. Bespreek uw eventuele vergoeding met uw audicien.</p>
-  <a className="cro-complete-textlink" href="https://oogvoororen.nl/vergoedingen">Meer over vergoedingen →</a></div>
-  <div className="cro-complete-calc-result" aria-live="polite"><span>All-inprijs {count===1?"voor één hoortoestel":"voor twee hoortoestellen"}</span><strong>{euros(count*2245)}</strong><span>Oplader, 5 jaar service en garantie inbegrepen.</span></div>
+  <div className="cro-complete-calc-controls"><fieldset><legend>Aantal {be?"hoorapparaten":"hoortoestellen"}</legend>{[1,2].map(n=><button type="button" key={n} aria-pressed={count===n} onClick={()=>setCount(n)}>{n===1?"Eén":"Twee"}</button>)}</fieldset>
+  {be?<p>{conditions}</p>:<><p>De getoonde all-inprijs is de toestelprijs. Bespreek uw eventuele vergoeding met uw audicien.</p>
+  <a className="cro-complete-textlink" href="https://oogvoororen.nl/vergoedingen">Meer over vergoedingen →</a></>}</div>
+  <div className="cro-complete-calc-result" aria-live="polite"><span>All-inprijs {count===1?"voor één toestel":"voor twee toestellen"}</span><strong>{euros(count*price)}</strong>{be&&<><span>Tegemoetkoming 65+ − {money(allowance(count))}</span><span>Indicatieve eigen opleg</span><strong>{money(count*price-allowance(count))}</strong></>}<span>Oplader, 5 jaar service en garantie inbegrepen.</span></div>
  </div>;
 }
 
-export function StickyAppointment(){
+export function StickyAppointment({name=maxName}:{name?:string}={}){
  const [visible,setVisible]=useState(false);
  useEffect(()=>{
   const hero=document.getElementById("max-hero");
@@ -60,7 +61,7 @@ export function StickyAppointment(){
   window.addEventListener("resize",update);
   return ()=>{window.removeEventListener("scroll",update);window.removeEventListener("resize",update)};
  },[]);
- return visible && <aside className="cro-complete-sticky"><div><strong>{maxName}</strong><a className="cro-complete-cta" href="#afspraak">Maak een afspraak voor hooradvies</a></div></aside>;
+ return visible && <aside className="cro-complete-sticky"><div><strong>{name}</strong><a className="cro-complete-cta" href="#afspraak">Maak een afspraak voor hooradvies</a></div></aside>;
 }
 
 const visualLabels: Record<Mode,string[]> = {
