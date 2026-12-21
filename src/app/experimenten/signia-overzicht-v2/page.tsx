@@ -120,6 +120,9 @@ const typeOf=(d:Model)=>d.family.startsWith("CROS")?3:/^(Silk|Insio|Active)/.tes
 const rechargeable=(d:Model)=>!d.family.startsWith("Insio IX");
 const types=["Alle modellen","Achter het oor","In het oor","CROS-zender"];
 const descriptions:Record<string,string>={
+ "Pure Charge&Go MaX 3":"Ondersteunt gesprekken in groep en dempt plotselinge geluiden, zoals bestek dat op tafel valt.",
+ "Pure Charge&Go MaX 5":"Voor wisselende sprekers, met een apart luisterprogramma voor ruimtes met veel galm.",
+ "Pure Charge&Go MaX 7":"De meeste ondersteuning binnen MaX voor groepsgesprekken, met automatische galmreductie.",
  "Pure Charge&Go MaX":"Voor wie gesprekken wil volgen aan een drukke tafel met wisselende sprekers.",
  "Silk Charge&Go IX":"Compact in de gehoorgang, met een zacht dopje in uw maat.",
  "Active Mini IX":"Kleine oordopjes met de uitstraling van draadloze oortjes.",
@@ -135,7 +138,7 @@ const descriptions:Record<string,string>={
  "Motion Charge&Go P IX":"Een krachtig model voor wie meer versterking nodig heeft.",
  "Motion Charge&Go SP IX":"De krachtigste Motion-uitvoering voor wie veel versterking nodig heeft."
 };
-const explain=(d:Model)=>descriptions[d.family]??(typeOf(d)===3?"Stuurt geluid van één kant naar een compatibel hoorapparaat aan uw andere oor.":"Een oplaadbaar hoorapparaat in de vorm van een draadloos oortje.");
+const explain=(d:Model)=>descriptions[d.label]??descriptions[d.family]??(typeOf(d)===3?"Stuurt geluid van één kant naar een compatibel hoorapparaat aan uw andere oor.":"Een oplaadbaar hoorapparaat in de vorm van een draadloos oortje.");
 const families=[...new Set(["Pure Charge&Go MaX","Silk Charge&Go IX","Active Mini IX","Pure Charge&Go IX",...models.map(d=>d.family)])];
 const compact=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]/g,"");
 const priceFloor=Math.min(...models.filter(d=>typeOf(d)!==3).map(d=>d.price));
@@ -155,7 +158,7 @@ export default function Selection(){
  if(sort!=="default")rows.sort((a,b)=>sort==="az"?a[0].family.localeCompare(b[0].family):(sort==="low"?1:-1)*(a[0].price-b[0].price));
  const toggle=(d:Model)=>setCompare(old=>old.some(x=>x.slug===d.slug)?old.filter(x=>x.slug!==d.slug):old.length<3?[...old,d]:old);
  const chosen=compare.map(d=>d.label).join(", ");
- const help=<aside className="sg-help"><Image src="/images/audicien-aan-huis/advies-aan-huis.webp" alt="Persoonlijk advies bij u thuis" width={760} height={510}/><div><h2>Twijfelt u tussen twee modellen?</h2><p>Onze audioloog helpt u vergelijken. In Berchem, in één van onze 16 andere hoorcentra of gewoon bij u thuis.</p><a className="sg-action" href="#advies">Maak een afspraak →</a></div></aside>;
+ const help=<aside className="sg-help"><Image src="/images/audicien-aan-huis/advies-aan-huis.webp" alt="Persoonlijk advies bij u thuis" width={760} height={510}/><div><h2>Twijfelt u tussen twee modellen?</h2><p>Onze audioloog helpt u vergelijken. In Berchem, in één van onze 16 andere hoorcentra of gewoon bij u thuis.</p><a className="sg-action" href="#afspraak">Maak een afspraak →</a></div></aside>;
  return <><ProductSiteHeader/><main id="main-content" className="sg">
  <style>{sheet}</style>
  <div className="wide">
@@ -164,7 +167,7 @@ export default function Selection(){
  <div><h1>Signia hoorapparaten</h1>
  <p>Vanaf <strong>{eur(priceFloor)}</strong> per toestel, vóór een eventuele tegemoetkoming.</p>
  <div className="sg-promises"><span>60 dagen vrijblijvend proberen</span><span>5 jaar garantie</span></div>
- <a href="#advies" className="sg-action">Maak een afspraak →</a></div>
+ <a href="#afspraak" className="sg-action">Maak een afspraak →</a></div>
  <Image src={onEar} unoptimized priority alt="Zo zit de Signia Pure MaX achter het oor" width={800} height={800}/>
  </section>
  <section id="modellen">
@@ -204,12 +207,12 @@ export default function Selection(){
  {rows.length>6&&!more&&<button className="sg-more" onClick={()=>setMore(true)}>Bekijk alle {rows.length} series ↓</button>}
  {compare.length===0&&<a href="#modellen" className="sg-mobile">Filteren en sorteren ↑</a>}
  </section>
- <section className="sg-faq"><h2>Veelgestelde vragen over Signia</h2>{faqItems.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
+ <section className="sg-faq"><h2>Veelgestelde vragen over Signia</h2><details id="prix"><summary>Hoe lees ik de prijs per hoorapparaat?</summary><p>De prijs geldt voor één toestel op het gekozen niveau. Een eventuele tegemoetkoming van uw mutualiteit is nog niet afgetrokken. Selecteer een toestel voor de prijsberekening.</p></details>{faqItems.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
  </div>
- <section className="cro-signia-appointment" id="advies"><div className="wide cro-signia-appointment-grid"><div><h2>Persoonlijk advies over Signia</h2><p>Een audioloog helpt u kiezen op basis van uw gehoor, dagelijkse situaties en budget. Wij bellen u om de afspraak te plannen.</p>{chosen&&<p>Uw selectie: {chosen}</p>}</div><div className="cro-signia-form"><CompactAppointmentForm interest={chosen||"Signia hoorapparaten"}/></div></div></section>
+ <section className="cro-signia-appointment" id="afspraak"><div className="wide cro-signia-appointment-grid"><div id="rendezvous"><h2>Persoonlijk advies over Signia</h2><p>Een audioloog helpt u kiezen op basis van uw gehoor, dagelijkse situaties en budget. Wij bellen u om de afspraak te plannen.</p>{chosen&&<p>Uw selectie: {chosen}</p>}</div><div className="cro-signia-form"><CompactAppointmentForm interest={chosen||"Signia hoorapparaten"}/></div></div></section>
  {compare.length>0&&<div className="sg-bar"><div className="wide"><span>{compare.length} van 3</span><button onClick={()=>setCompare([])}>Wissen</button><button className="sg-action" onClick={()=>dialog.current?.showModal()}>{compare.length===1?"Bekijk selectie":"Vergelijk nu"} →</button></div></div>}
  <dialog ref={dialog} aria-label="Vergelijk Signia"><div className="sg-count"><h2>Uw selectie</h2><button onClick={()=>dialog.current?.close()}>Sluiten ×</button></div>
- {compare.map(d=><div className="sg-row" key={d.slug}><Image unoptimized src={d.img} alt="" width={84} height={84}/><div><a href={link(d)}>{d.label}</a><p>{types[typeOf(d)]} · {rechargeable(d)?"Oplaadbaar":"Batterij"} · <strong>{eur(d.price)}</strong></p><p>{explain(d)}</p></div><button aria-label={"Verwijder "+d.label} onClick={()=>{toggle(d);if(compare.length===1)dialog.current?.close()}}>×</button></div>)}
- <a className="sg-action" href="#advies" onClick={()=>dialog.current?.close()}>Bespreek uw keuze →</a></dialog>
+ {compare.map(d=><div className="sg-row" key={d.slug}><Image unoptimized src={d.img} alt="" width={84} height={84}/><div><a href={link(d)}>{d.label}</a><p>{types[typeOf(d)]} · {rechargeable(d)?"Oplaadbaar":"Batterij"} · <strong>{eur(d.price)}</strong></p><p>{explain(d)}</p>{d.rating&&<small>★ {d.rating.replace(" / "," uit ")}</small>}</div><button aria-label={"Verwijder "+d.label} onClick={()=>{toggle(d);if(compare.length===1)dialog.current?.close()}}>×</button></div>)}
+ <a className="sg-action" href="#afspraak" onClick={()=>dialog.current?.close()}>Bespreek uw keuze →</a></dialog>
  </main><ProductSiteFooter/></>;
 }
