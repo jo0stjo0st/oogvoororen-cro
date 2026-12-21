@@ -4,9 +4,9 @@ import Link from "next/link";
 import {ProductSiteHeader,ProductSiteFooter} from "@/components/product-site-shell";
 import {CompactAppointmentForm} from "@/features/appointments/compact-form";
 import Image from "next/image";
-import {onEar} from "@/features/products/signia-max";
+import {stories,picks} from "./stories";
 
-import {models,eur,types,descriptions,net,conditions} from "../signia-overzicht-v3/catalog";
+import {eur,types,descriptions,net,conditions} from "../signia-overzicht-v3/catalog";
 import {useSearchParams} from "next/navigation";
 import {logos} from "./products";
 import {base,devices,lists,families,type Model,link,typeOf,rechargeable,explain} from "./selection-data";
@@ -133,16 +133,74 @@ const sheet=`
 .sg .sg-data .sg-link{min-height:48px}
 .sg .sg-data label{min-height:48px}
 }
-.sg-pickers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 0}
-.sg .sg-pickers label{font-weight:650;min-width:0;gap:12px}
-.sg-pickers select{width:100%;min-width:0;min-height:50px;border:1px solid #96b8ad;background:white;color:#124c40;border-radius:12px;padding:8px 12px;font-size:18px;font-weight:550}
-.sg-pickers select:focus-visible{outline:3px solid #008463;outline-offset:2px}
-.sg-photo{position:relative}
-.sg-rank{position:absolute;top:10px;left:10px;display:grid;place-items:center;min-width:36px;height:36px;border-radius:50%;background:#00684f;color:white;font-size:19px;font-weight:750;z-index:1}
-@media(max-width:700px){.sg-pickers{gap:10px;margin-top:8px}.sg .sg-pickers label{display:grid;gap:3px;font-size:16px;grid-template-columns:minmax(0,1fr)}.sg-pickers select{font-size:16px;padding:6px;min-height:46px}.sg-rank{top:2px;left:2px;height:28px;min-width:28px;font-size:16px}}
-`;
+.sg .browse{display:grid;grid-template-columns:252px minmax(0,1fr);gap:32px;align-items:start;margin:18px 0}
+.sg .rail{position:sticky;top:82px;max-height:calc(100dvh - 106px);overflow:auto;overscroll-behavior:contain;padding:2px 16px 16px 0;scrollbar-width:thin}
+.sg .rail fieldset,.sg .rail details{border:0;border-top:1px solid #d5e5dd;padding:12px 0;margin-top:12px;min-width:0}
+.sg .rail legend{float:left;width:100%;font-weight:750;margin:0 0 6px}
+.sg .rail label,.sg .rail a{clear:both;display:flex;align-items:center;gap:10px;font-size:17px;min-height:39px}
+.sg .rail label:has(input:checked){color:#00634c;font-weight:700}
+.sg .rail input:not([type=search]){width:20px;height:20px;accent-color:#00634c}
+.sg .rail input[type=search],.sg .rail select{border:1px solid #aac2b8;border-radius:10px;padding:10px;width:100%;min-width:0;color:#163e34;background:white;font-size:17px}
+.sg .rail summary{font-weight:700}
+.sg .rail a:hover{text-decoration:underline}
+.sg .rail .sg-count{margin:0 0 8px}
+.sg .rail .sg-count button{font-size:16px}
+.sg .rail .sg-count strong{font-size:21px}
+.sg .rail .sg-count button:disabled{opacity:.5}
+.sg .results{min-width:0}
+.sg .results .sg-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0;gap:22px}
+.sg .results .sg-photo img{height:clamp(195px,17vw,260px)}
+.sg .results .sg-link{font-size:18px}
+.sg .results h1,.sg .editorial h1{font-size:clamp(28px,3vw,42px)}
+.sg .results header p{margin:5px 0;color:#426056}
+.sg .editorial{max-width:1080px;margin:22px auto 42px}
+.sg .editorial>header{max-width:810px;margin:0 0 24px}
+.sg .editorial p{margin:10px 0;line-height:1.55}
+.sg .editorial .kicker{color:#00684f;font-size:16px;font-weight:700;letter-spacing:.04em}
+.sg .editorial article{display:grid;grid-template-columns:28% minmax(0,1fr) 230px;align-items:center;gap:26px;margin:0 0 22px;padding:22px;border:1px solid #d9e8e1;border-radius:22px}
+.sg .editorial .sg-photo{position:relative;grid-area:auto;align-self:stretch;border-radius:16px;min-height:230px}
+.sg .editorial .sg-photo img{height:220px;object-fit:contain}
+.sg .editorial .sg-photo b{position:absolute;top:8px;left:8px;border-radius:50%;background:#006b53;color:white;font-size:22px;width:42px;height:42px;display:grid;place-items:center;z-index:1}
+.sg .editorial h2{font-size:clamp(23px,2vw,29px)}
+.sg .editorial .buy{display:grid;gap:10px}
+.sg .editorial .buy label{justify-content:center}
+.sg .editorial .buy .sg-cost{margin:0;grid-area:auto}
+.sg .editorial .buy .sg-link{grid-area:auto;width:100%;font-size:17px;padding:12px}
+.sg .editorial summary{font-weight:650;color:#00634c;padding:6px 0}
+.sg .reading{max-width:820px;margin:38px auto}
+.sg .reading h2{margin-top:30px}
+.sg .reading details{border-bottom:1px solid #d9e8e1;padding:8px 0}
+.sg .reading a{text-decoration:underline;color:#00634c}
+.sg .topics{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.sg .topics a{padding:10px 16px;background:#e8f4ee;color:#00634c;border-radius:12px;font-weight:600}
+@media(max-width:980px){
+.sg .browse{grid-template-columns:210px minmax(0,1fr);gap:18px}
+.sg .editorial article{grid-template-columns:29% 1fr;gap:14px}
+.sg .editorial .buy{grid-column:2}
+.sg .results .sg-grid{gap:12px}
+}
+@media(max-width:850px){
+.sg .browse{display:block;margin:10px 0}
+.sg .rail{position:static;max-height:none;overflow:visible;padding:0}
+.sg .rail[data-open=false]{display:none}
+.sg .browse .sg-toggle{display:block;font-weight:650;background:#eaf5ef;padding:10px 16px;border-radius:10px;margin-bottom:12px;width:100%}
+}
+@media(max-width:700px){
+.sg .results .sg-grid{grid-template-columns:1fr;gap:0;margin:6px 0}
+.sg .results .sg-photo img{height:auto}
+.sg .editorial article{grid-template-columns:30% minmax(0,1fr);padding:14px;gap:12px}
+.sg .editorial .sg-photo{min-height:0;align-self:start}
+.sg .editorial .sg-photo img{height:125px}
+.sg .editorial .sg-photo b{width:30px;height:30px;font-size:17px;left:0;top:0}
+.sg .editorial .copy{display:contents}
+.sg .editorial .copy>div{grid-area:1/2}
+.sg .editorial .copy>p,.sg .editorial .copy>details,.sg .editorial .buy{grid-column:1/-1;margin:0}
+.sg .editorial h2{font-size:21px;overflow-wrap:anywhere}
+.sg .editorial .buy label{grid-area:auto}
+.sg .editorial .buy .sg-link{display:flex}
+.sg .editorial .kicker{font-size:15px}
+}`;
 const compact=(s:string)=>s.normalize("NFD").toLowerCase().replace(/[^a-z0-9]/g,"");
-const categoryPhotos=[2,2,0];
 const crosText="Een CROS-zender stuurt geluid van de ene kant naar een hoorapparaat aan uw andere oor. Uw audioloog kan dit met u bespreken als u aan één kant nauwelijks of niets hoort. Welk type zender past, hangt af van het hoorapparaat aan uw andere oor.";
 const faqItems=[["Wat is het verschil tussen Signia Silk en Pure?","Signia Silk is een compact in-het-oor-model. Pure is een toestel met een behuizing achter het oor en een luidspreker in het oor. Welk type geschikt is, hangt af van uw gehoor en voorkeuren."],["Zijn Signia hoorapparaten oplaadbaar?","Veel Signia-modellen zijn oplaadbaar, maar er zijn ook uitvoeringen met vervangbare batterijen. Gebruik het filter om oplaadbare toestellen te bekijken."],["Kan ik een Signia-hoorapparaat eerst proberen?","U kunt uw hoorapparaat 60 dagen vrijblijvend proberen. Een audioloog kan uitleggen hoe het proberen en aanpassen verloopt."],["Hoe kies ik tussen verschillende Signia-techniekniveaus?","Een hoger techniekniveau biedt doorgaans meer mogelijkheden voor complexe luisteromgevingen. Het is verstandig dit af te stemmen op uw gehoor en dagelijkse gebruik."],["Kan ik hulp krijgen bij het kiezen?","Ja. U kunt online een afspraak aanvragen. De afsprakenmedewerker neemt contact met u op om de afspraak te bespreken."]];
 
@@ -164,10 +222,9 @@ export default function Selection(){
   setMore(false);
  }
  const reset=()=>{window.history.pushState(null,"",base+"?aanbod=alle");setMore(false)};
- const selection=devices.filter(d=>!topic||(topic[0]==="charge"?d.power:d.topics.includes(topic[0])));
- const ranked=topic?families.filter(f=>selection.some(d=>d.family===f)).slice(0,5):[];
- const title=topic?"Toplijst: "+topic[1]:brand?brand+" hoorapparaten":"Alle hoorapparaten";
- const matched=selection.filter(d=>(!brand||d.brand===brand)&&(!power||rechargeable(d))&&search.trim().toLowerCase().split(/\s+/).every(w=>compact((d.brand==="Signia"?"Signia ":"")+d.label).includes(compact(w))));
+ const story=topic?stories[topic[0]]:undefined;
+ const title=story?.title??(brand?brand+" hoorapparaten":"Alle hoorapparaten");
+ const matched=devices.filter(d=>(!brand||d.brand===brand)&&(!power||rechargeable(d))&&search.trim().toLowerCase().split(/\s+/).every(w=>compact((d.brand==="Signia"?"Signia ":"")+d.label).includes(compact(w))));
  function groups(k:number){
   return families.map(f=>matched.filter(d=>d.family===f&&(!k||typeOf(d)===k)).sort((a,b)=>a.price-b.price)).filter(g=>g.length);
  }
@@ -180,40 +237,55 @@ export default function Selection(){
  <style>{sheet}</style>
  <div className="wide">
  <nav aria-label="Kruimelpad"><Link href="/experimenten/hoorapparaten-overzicht">Hoorapparaten</Link>　›　{topic?"Toplijst: "+topic[1]:brand||"Alle modellen"}</nav>
- <section className="sg-top">
- <div><h1>{title}</h1>
- {topic?<p>{topic[2]} De nummers tonen de oorspronkelijke top {ranked.length} van deze lijst.</p>:rows.length>0&&<p>Vanaf <strong>{eur(Math.min(...rows.flat().map(d=>d.price)))}</strong> per toestel, vóór tegemoetkoming.</p>}
- <div className="sg-promises"><span>60 dagen vrijblijvend proberen</span><span>5 jaar garantie</span></div>
+{story?<section className="editorial">
+ <header><p className="kicker">Top 5 · {topic?.[1]}</p><h1>{story.title}</h1><p>{story.intro}</p></header>
+ {picks(story).map(({device:d,reason,description},i)=>{
+ const checked=compare.some(x=>x.slug===d.slug);
+ return <article key={d.slug}>
+ <a className="sg-photo" href={link(d)}><b aria-label={"Nummer "+(i+1)}>{i+1}</b><Image src={d.img} alt={d.label} unoptimized priority={i===0} width={400} height={400}/></a>
+ <div className="copy"><div><p className="kicker">{reason}</p><h2><a href={link(d)}>{d.brand==="Signia"?"Signia ":""}{d.label}</a></h2></div><p>{description}</p></div>
+ <div className="buy"><div className="sg-cost"><strong>{eur(d.price)}</strong> per toestel<a className="sg-net" href="#prijsuitleg">{net(d)} na tegemoetkoming (65+)*</a></div>
+ <a className="sg-link" href={link(d)}>Bekijk toestel →</a>
+ <label><input type="checkbox" checked={checked} disabled={!checked&&compare.length>=3} onChange={()=>toggle(d)}/> Vergelijken</label></div>
+ </article>})}
+ <div className="reading">
+ <h2>Hoe beoordelen we hoorapparaten?</h2>
+ <p>Onze audiologen letten op de klank, hoe goed u spraak verstaat bij achtergrondgeluid, het draagcomfort, de batterijduur en wat u voor de prijs krijgt. Een gesprek thuis stelt andere eisen dan een diner in een vol restaurant.</p>
+ <h2>Probeer het zelf</h2><p>{story.test}</p>
+ <a href="#afspraak">Vraag advies over uw luistersituatie →</a>
+ <h2>Wat past bij uw situatie?</h2>
+ <details><summary>Televisie en gesprekken thuis</summary><p>Probeer of u de televisie op het gebruikelijke volume kunt volgen en tegelijk iemand naast u verstaat. Vraag bij twijfel naar een tv-accessoire.</p></details>
+ <details><summary>Een zo onopvallend mogelijk toestel</summary><p>De vorm van uw gehoorgang bepaalt hoe diep een toestel past. Vergelijk een klein toestel achter uw oor met een model in uw oor.</p><Link href={base+"?toplijst=discreet"}>Bekijk de vijf in-het-oor-modellen →</Link></details>
+ <details><summary>Opladen of batterijen verwisselen?</summary><p>Wie elke avond een vaste laadplek heeft, kan opladen handig vinden. Wie vaak onderweg is, kan liever een reservebatterij meenemen.</p><Link href={base+"?toplijst=charge"}>Bekijk oplaadbare modellen →</Link></details>
+ <details><summary>Wat zeggen de Consumentenbond en Radar?</summary><p>Deze Nederlandse onderzoeken helpen u letten op de kosten, de keuze uit verschillende merken en de begeleiding. Of u thuis of op restaurant iemand goed verstaat, ontdekt u tijdens de proef. In België vraagt u uw mutualiteit naar de tegemoetkoming.</p></details>
+ <details><summary>Wat kost een goed hoorapparaat?</summary><p>De prijzen hierboven gelden per oor. Vraag uw audioloog welke functies u in uw dagelijkse situaties gebruikt en vergelijk ook een voordeliger alternatief. De duurste uitvoering hoeft voor u geen verschil te maken.</p><Link href={base+"?aanbod=alle"}>Vergelijk alle modellen en prijzen →</Link></details>
  </div>
- <Image src={onEar} unoptimized priority alt="Zo zit de Signia Pure MaX achter het oor" width={800} height={800}/>
- </section>
- <section id="modellen" aria-label="Kies een hoorapparaat">
-
- <div className="sg-pickers">
- <label>Merk<select value={brand} onChange={e=>change("merk",e.target.value)}><option value="">Alle merken</option>{Object.keys(logos).sort().map(b=><option key={b}>{b}</option>)}</select></label>
- <label>Toplijst<select value={topic?.[0]||""} onChange={e=>change("toplijst",e.target.value)}><option value="">Alle toestellen</option>{lists.map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label>
- </div>
- <div className="sg-types" role="group" aria-label="Draagwijze">{types.map((t,i)=><button key={t} aria-pressed={kind===i} onClick={()=>{change("type",i?String(i):"")}}>
- {i===0?<svg width="42" height="42" viewBox="0 0 42 42" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">{[4,23].flatMap(x=>[4,23].map(y=><rect key={x+":"+y} x={x} y={y} width="14" height="14" rx="4"/>))}</svg>:<Image unoptimized src={models[categoryPhotos[i]].img} alt="" width={68} height={68}/>}
- <span>{t}<small>{groups(i).length} {groups(i).length===1?"serie":"series"}</small></span></button>)}</div>
- <div className="sg-filter-wrap"><button type="button" className="sg-toggle" aria-expanded={filters} aria-controls="sg-tools" onClick={()=>setFilters(!filters)}>Zoeken, filteren en sorteren {filters?"−":"+"}</button>
- <div id="sg-tools" className="sg-tools" data-expanded={filters}>
- <input aria-label="Zoek een model" placeholder="Zoek merk of model" type="search" value={search} onChange={e=>{change("zoek",e.target.value)}}/>
- <label><input type="checkbox" checked={power} onChange={e=>{change("accu",e.target.checked?"1":"")}}/> Alleen oplaadbaar</label>
- <select aria-label="Sorteer op" value={sort} onChange={e=>change("sortering",e.target.value==="default"?"":e.target.value)}>
+ <h2>Andere toplijsten</h2><div className="topics">{lists.filter(([id])=>id!==topic?.[0]).map(([id,name])=><Link key={id} href={base+"?toplijst="+id}>{name} →</Link>)}</div>
+ <Link className="sg-action" href={base+"?aanbod=alle"}>Alle hoorapparaten bekijken →</Link>
+ </section>:<div className="browse">
+ <button className="sg-toggle" aria-expanded={filters} aria-controls="rail" onClick={()=>setFilters(!filters)}>{filters?"Toon resultaten":"Filteren en sorteren"} · {rows.length}</button>
+ <aside className="rail" id="rail" data-open={filters} aria-label="Filters">
+ <div className="sg-count"><strong>Filters</strong><button onClick={reset}>Alles wissen</button></div>
+ <input type="search" aria-label="Zoek merk of model" placeholder="Zoek merk of model" value={search} onChange={e=>change("zoek",e.target.value)}/>
+ <label htmlFor="sorting">Sorteer op</label>
+ <select id="sorting" aria-label="Sorteer op" value={sort} onChange={e=>change("sortering",e.target.value==="default"?"":e.target.value)}>
  <option value="default">Standaardvolgorde</option><option value="low">Vanafprijs: laag naar hoog</option><option value="high">Vanafprijs: hoog naar laag</option><option value="az">Naam: A tot Z</option></select>
- </div></div>
- <div className="sg-count"><span role="status">{rows.length} {rows.length===1?"serie":"series"} · {rows.flat().length} {rows.flat().length===1?"uitvoering":"uitvoeringen"}</span>
- {(brand||topic||sort!=="default"||kind!==0||power||search)&&<button onClick={reset}>Wis filters ×</button>}</div>
+ <fieldset><legend>Draagwijze</legend>{types.map((t,i)=><label key={t}><input type="radio" name="vorm" checked={kind===i} onChange={()=>change("type",i?String(i):"")}/>{t}</label>)}</fieldset>
+ <label><input type="checkbox" checked={power} onChange={e=>change("accu",e.target.checked?"1":"")}/>Alleen oplaadbaar</label>
+ <fieldset><legend>Merk</legend>{["",...Object.keys(logos).sort()].map(b=><label key={b}><input name="merk" type="radio" checked={brand===b} onChange={()=>change("merk",b)}/>{b||"Alle merken"}</label>)}</fieldset>
+ <details><summary>Bekijk de toplijsten</summary>{lists.map(([id,n])=><Link key={id} href={base+"?toplijst="+id}>{n} →</Link>)}</details>
+ {filters&&<button className="sg-action" onClick={()=>setFilters(false)}>Toon resultaten</button>}
+ </aside>
+ <section className="results" id="modellen"><header><h1>{title}</h1>
+ <p role="status">{rows.length} {rows.length===1?"serie":"series"} · {rows.flat().length} {rows.flat().length===1?"uitvoering":"uitvoeringen"}</p></header>
  <div className="sg-grid">
  {rows.length===0&&<p>{compact(search).includes("cros")?<>{crosText} <a className="underline" href="#afspraak">Vraag advies →</a></>:"Geen resultaten. Kies een ander type of wis uw filters."}</p>}
  {rows.slice(0,more?undefined:6).map((group,i)=>{
  const cheapest=group[0],multi=group.length>1;
  const d=cheapest.family==="Pure Charge&Go MaX" ? (group.find(model=>model.level==="7") ?? cheapest) : cheapest;
- const rank=ranked.indexOf(d.family)+1;
  const checked=compare.some(x=>x.slug===d.slug);
  return <Fragment key={d.family}><article>
- <a href={link(d)} className="sg-photo">{rank>0&&<span className="sg-rank" aria-label={"Nummer "+rank}>{rank}</span>}<Image priority={i===0} src={d.img} unoptimized alt={d.label} width={400} height={400}/></a>
+ <a href={link(d)} className="sg-photo"><Image priority={i===0} src={d.img} unoptimized alt={d.label} width={400} height={400}/></a>
  <div className="sg-data">
  <small>{types[typeOf(d)]} · {rechargeable(d)?"Oplaadbaar":"Batterij"}</small>
  <h3><a href={link(d)}>{d.brand==="Signia"?"Signia ":""}{group.length===1?d.label:d.family}</a></h3>
@@ -224,14 +296,14 @@ export default function Selection(){
  </div>
  <a className="sg-link" href={link(d)}>{multi?"Bekijk "+group.length+" uitvoeringen":"Bekijk toestel"} →</a>
  <label><input type="checkbox" checked={checked} disabled={!checked&&compare.length>=3} onChange={()=>toggle(d)}/> Vergelijken</label>
- </div></article>{i===Math.min(rows.length,3)-1&&help}</Fragment>
+ </div></article>{i===Math.min(rows.length,4)-1&&help}</Fragment>
  })}
  </div>
  {rows.length>6&&!more&&<button className="sg-more" onClick={()=>setMore(true)}>Bekijk alle {rows.length} series ↓</button>}
 
- </section>
+ </section></div>}
  <p id="prijsuitleg">* Voor één oor. {conditions}</p>
- <section className="sg-faq"><h2>Veelgestelde vragen</h2><details id="cros"><summary>Wanneer komt een CROS-zender in beeld?</summary><p>{crosText}</p><a className="underline" href="#afspraak">Vraag advies aan een audioloog →</a></details><details id="prix"><summary>Hoe lees ik de prijs per hoorapparaat?</summary><p>* De eigen opleg is berekend voor één oor. {conditions}</p></details>{brand==="Signia"&&faqItems.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
+ {!story&&<section className="sg-faq"><h2>Veelgestelde vragen</h2><details id="cros"><summary>Wanneer komt een CROS-zender in beeld?</summary><p>{crosText}</p><a className="underline" href="#afspraak">Vraag advies aan een audioloog →</a></details><details id="prix"><summary>Hoe lees ik de prijs per hoorapparaat?</summary><p>* De eigen opleg is berekend voor één oor. {conditions}</p></details>{brand==="Signia"&&faqItems.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>}
  </div>
  <section className="cro-signia-appointment" id="afspraak"><div className="wide cro-signia-appointment-grid"><div id="rendezvous"><h2>Persoonlijk advies</h2><p>Een audioloog helpt u kiezen op basis van uw gehoor, dagelijkse situaties en budget. Wij bellen u om de afspraak te plannen.</p>{chosen&&<p>Uw selectie: {chosen}</p>}</div><div className="cro-signia-form"><CompactAppointmentForm interest={chosen||title}/></div></div></section>
  {compare.length>0&&<div className="sg-bar"><div className="wide"><span>{compare.length} van 3</span><button onClick={()=>setCompare([])}>Wissen</button><button className="sg-action" onClick={()=>dialog.current?.showModal()}>{compare.length===1?"Bekijk selectie":"Vergelijk nu"} →</button></div></div>}
