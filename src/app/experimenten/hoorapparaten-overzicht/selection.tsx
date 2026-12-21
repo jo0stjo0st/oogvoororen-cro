@@ -199,8 +199,10 @@ const sheet=`
 .sg .editorial .buy label{grid-area:auto}
 .sg .editorial .buy .sg-link{display:flex}
 .sg .editorial .kicker{font-size:15px}
-}.sg .editorial .try-it{border-left:3px solid #229775;padding:3px 0 3px 16px;margin:18px 0 0;color:#214c40}
-.sg .editorial .try-it strong{display:block;color:#00664d;margin-bottom:3px}
+}
+.sg .advice-link{color:#00634c;text-decoration:underline;text-underline-offset:4px;text-align:center;padding:8px;font-size:17px}
+.sg .editorial .rank-note{border-left:3px solid #229775;padding:3px 0 3px 16px;margin:18px 0 0;color:#214c40}
+.sg .editorial .rank-note strong{display:block;color:#00664d;margin-bottom:3px}
 @media(min-width:701px){
 .sg .editorial article.full-review{grid-template-columns:minmax(210px,30%) minmax(0,1fr);align-items:start;gap:14px clamp(22px,3vw,44px);padding:clamp(20px,2.4vw,36px)}
 .sg .full-review .copy{grid-column:2;grid-row:1/3;max-width:65ch}
@@ -250,26 +252,26 @@ export default function Selection(){
  <nav aria-label="Kruimelpad"><Link href="/experimenten/hoorapparaten-overzicht">Hoorapparaten</Link>　›　{topic?"Toplijst: "+topic[1]:brand||"Alle modellen"}</nav>
 {story?<section className="editorial">
  <header><p className="kicker">Top 5 · {topic?.[1]}</p><h1>{story.title}</h1><p>{story.intro}</p></header>
- {picks(story).map(({device:d,reason,description,technology,comparison},i)=>{
+ {picks(story).map(({device:d,reason,description,technology,rankReason},i)=>{
  const checked=compare.some(x=>x.slug===d.slug);
  return <article className={technology?"full-review":undefined} key={d.slug}>
  <a className="sg-photo" href={link(d)}><b aria-label={"Nummer "+(i+1)}>{i+1}</b><Image src={d.img} alt={d.label} unoptimized priority={i===0} width={400} height={400}/></a>
- <div className="copy"><div><p className="kicker">{reason}</p><h2><a href={link(d)}>{d.brand==="Signia"?"Signia ":""}{d.label}</a></h2></div><p>{description}</p>{technology&&<p>{technology}</p>}{comparison&&<p className="try-it"><strong>Zo vergelijkt u ze</strong> {comparison}</p>}</div>
+ <div className="copy"><div><p className="kicker">{reason}</p><h2><a href={link(d)}>{d.brand==="Signia"?"Signia ":""}{d.label}</a></h2></div><p>{description}</p>{technology&&<p>{technology}</p>}{rankReason&&<p className="rank-note"><strong>Waarom op {i+1}?</strong> {rankReason}</p>}</div>
  <div className="buy"><div className="sg-cost"><strong>{eur(d.price)}</strong> per toestel<a className="sg-net" href="#prijsuitleg">{net(d)} na tegemoetkoming (65+)*</a></div>
  <a className="sg-link" href={link(d)}>Bekijk toestel →</a>
- <label><input type="checkbox" checked={checked} disabled={!checked&&compare.length>=3} onChange={()=>toggle(d)}/> Vergelijken</label></div>
+ {rankReason?<a className="advice-link" href="#afspraak">Vraag advies</a>:<label><input type="checkbox" checked={checked} disabled={!checked&&compare.length>=3} onChange={()=>toggle(d)}/> Vergelijken</label>}</div>
  </article>})}
  <div className="reading">
  <h2>Hoe beoordelen we hoorapparaten?</h2>
  <p>Onze audiologen letten op de klank, hoe goed u spraak verstaat bij achtergrondgeluid, het draagcomfort, de batterijduur en wat u voor de prijs krijgt. Een gesprek thuis stelt andere eisen dan een diner in een vol restaurant.</p>
- <h2>Probeer het zelf</h2><p>{story.test}</p>
+ <h2>{topic?.[0]==="allround"?"Wanneer mist u een deel van het gesprek?":"Probeer het zelf"}</h2><p>{story.test}</p>
  <a href="#afspraak">Vraag advies over uw luistersituatie →</a>
  <h2>Wat past bij uw situatie?</h2>
  <details><summary>Televisie en gesprekken thuis</summary><p>Probeer of u de televisie op het gebruikelijke volume kunt volgen en tegelijk iemand naast u verstaat. Vraag bij twijfel naar een tv-accessoire.</p></details>
- <details><summary>Een zo onopvallend mogelijk toestel</summary><p>De vorm van uw gehoorgang bepaalt hoe diep een toestel past. Vergelijk een klein toestel achter uw oor met een model in uw oor.</p><Link href={base+"?toplijst=discreet"}>Bekijk de vijf in-het-oor-modellen →</Link></details>
+ <details><summary>Een zo onopvallend mogelijk toestel</summary><p>De vorm van uw gehoorgang bepaalt hoe diep een toestel past. Uw audioloog kan beoordelen welke pasvorm bij uw oor past.</p><Link href={base+"?toplijst=discreet"}>Bekijk de vijf in-het-oor-modellen →</Link></details>
  <details><summary>Opladen of batterijen verwisselen?</summary><p>Wie elke avond een vaste laadplek heeft, kan opladen handig vinden. Wie vaak onderweg is, kan liever een reservebatterij meenemen.</p><Link href={base+"?toplijst=charge"}>Bekijk oplaadbare modellen →</Link></details>
  <details><summary>Wat zeggen de Consumentenbond en Radar?</summary><p>Deze Nederlandse onderzoeken helpen u letten op de kosten, de keuze uit verschillende merken en de begeleiding. Of u thuis of op restaurant iemand goed verstaat, ontdekt u tijdens de proef. In België vraagt u uw mutualiteit naar de tegemoetkoming.</p></details>
- <details><summary>Wat kost een goed hoorapparaat?</summary><p>De prijzen hierboven gelden per oor. Vraag uw audioloog welke functies u in uw dagelijkse situaties gebruikt en vergelijk ook een voordeliger alternatief. De duurste uitvoering hoeft voor u geen verschil te maken.</p><Link href={base+"?aanbod=alle"}>Vergelijk alle modellen en prijzen →</Link></details>
+ <details><summary>Wat kost een goed hoorapparaat?</summary><p>De prijzen hierboven gelden per oor. Vraag uw audioloog welke functies u in uw dagelijkse situaties gebruikt en welke uitvoering daarbij past. De duurste uitvoering hoeft voor u geen verschil te maken.</p><Link href={base+"?aanbod=alle"}>Vergelijk alle modellen en prijzen →</Link></details>
  </div>
  <h2>Andere toplijsten</h2><div className="topics">{lists.filter(([id])=>id!==topic?.[0]).map(([id,name])=><Link key={id} href={base+"?toplijst="+id}>{name} →</Link>)}</div>
  <Link className="sg-action" href={base+"?aanbod=alle"}>Alle hoorapparaten bekijken →</Link>
