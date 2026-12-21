@@ -44,7 +44,7 @@ const models=[
     "copy": [
       "Live luisteren en muziek streamen",
       "De Oticon Reveal 1 staat op drie. Wie zowel naar concerten gaat als thuis vanaf de telefoon luistert, kan voor beide het MyMusic-programma gebruiken. Vanaf een geschikt apparaat streamt u de muziek via Bluetooth rechtstreeks naar de hoortoestellen.",
-      "Bij de dagelijkse geluidsverwerking richt Speech AI zich op spraak, terwijl Context AI ook andere belangrijke geluiden bewaart. Bij muziek tellen juist de nuances tussen stem en begeleiding. In onderzoek van Oticon gaven luisteraars de voorkeur aan MyMusic boven het eerdere muziekprogramma van het merk."
+      "Bij de dagelijkse geluidsverwerking richt Speech AI zich op spraak, terwijl Context AI ook andere belangrijke geluiden bewaart. Bij muziek tellen juist de nuances tussen stem en begeleiding."
     ],
     "review": {
       "name": "Martin",
@@ -92,7 +92,7 @@ export default function Muziekliefhebbers({sheet}:{sheet:string}){
  <h2>Wat maakt een hoortoestel geschikt voor muziek?</h2>
  <p>In een gesprek wilt u de stem boven de achtergrond uit horen. Bij muziek hoort die achtergrond er juist bij. Ook een zachte tweede stem of een baslijn kan onmisbaar zijn voor de klank van een nummer. Daarom hebben veel hoortoestellen een apart muziekprogramma.</p>
  <h2>Waarom zijn hoge én lage tonen belangrijk?</h2>
- <p>Hoge boventonen, onder meer tussen 8 en 10 kHz, geven stemmen en instrumenten hun eigen klank. Lage tonen zorgen voor diepte. Oticon en Bernafon werkten met Harman Kardon aan de verwerking van muziek, met bijzondere aandacht voor de hoge tonen.</p>
+ <p>Hoge boventonen, onder meer tussen 8 en 10 kHz, geven stemmen en instrumenten hun eigen klank. Lage tonen zorgen voor diepte. Denk bijvoorbeeld aan het heldere tikje van een bekken en de diepe klank van een contrabas.</p>
  <h2>Wat doet de luidspreker?</h2>
  <p>Een te lichte luidspreker kan bij luide passages vervormen. Een te zware luidspreker kan juist de weergave van hoge tonen beperken. Naast het muziekprogramma speelt dus ook de keuze van de luidspreker een rol.</p>
  <h2>Hoe blijft het verschil tussen zacht en hard hoorbaar?</h2>
