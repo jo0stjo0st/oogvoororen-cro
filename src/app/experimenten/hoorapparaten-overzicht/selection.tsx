@@ -1,4 +1,5 @@
 "use client";
+import Allround from "./allround";
 import {Fragment,useRef,useState} from "react";
 import Link from "next/link";
 import {ProductSiteHeader,ProductSiteFooter} from "@/components/product-site-shell";
@@ -246,6 +247,7 @@ export default function Selection(){
  const toggle=(d:Model)=>setCompare(old=>old.some(x=>x.slug===d.slug)?old.filter(x=>x.slug!==d.slug):old.length<3?[...old,d]:old);
  const chosen=compare.map(d=>d.label).join(", ");
  const help=<aside className="sg-help"><Image src="/images/audicien-aan-huis/advies-aan-huis.webp" alt="Persoonlijk advies bij u thuis" width={760} height={510}/><div><h2>Twijfelt u tussen twee modellen?</h2><p>Onze audioloog helpt u vergelijken. In Berchem, in één van onze 16 andere hoorcentra of gewoon bij u thuis.</p><a className="sg-action" href="#afspraak">Maak een afspraak →</a></div></aside>;
+ if(topic?.[0]==="allround")return <Allround sheet={sheet}/>;
  return <><ProductSiteHeader hideBreadcrumb productName={title}/><main id="main-content" className="sg">
  <style>{sheet}</style>
  <div className="wide">

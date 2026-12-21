@@ -2,43 +2,6 @@ import {devices} from "./selection-data";
 const names=["Pure Charge&Go MaX 7","Oticon Intent 1 miniRITE","Phonak Audéo EON Sphere E90","ReSound Vivia 960","Silk Charge&Go IX 7","Bernafon Encanta 400 Pro miniRITE","Phonak Audéo EON E90","Phonak Audéo Fit L90","Insio Charge&Go CIC IX 7","Active Mini IX 7","Styletto IX 7","Oticon Zeal 1","Starkey Signature Series 24 CIC R NW","Pure Charge&Go BCT IX 7","Insio IX 7 - IIC"];
 type Story={title:string;intro:string;test:string;entries:[model:number,reason:string,description:string,technology?:string,rankReason?:string][]};
 export const stories:Record<string,Story>={
- allround:{title:"De 5 beste allround hoorapparaten van 2026",intro:"De Signia MaX 7 staat bovenaan omdat hij gesprekken met wisselende sprekers ondersteunt en automatisch galm vermindert. Voor uw eigen keuze telt vooral waar ú moeite hebt met horen. Bij elk toestel leest u daarom wat de doorslag gaf voor zijn plek in de top vijf.",test:"Denk aan één moment waarop u onlangs iets miste. Bijvoorbeeld: ‘Aan tafel versta ik de persoon naast me goed, maar zodra iemand aan de overkant iets zegt, raak ik de draad kwijt.’ Met zo’n voorbeeld, uw gehoormeting en uw budget kan de audioloog gericht één toestel adviseren.",entries:[
-  [
-    0,
-    "Als het gesprek steeds van spreker wisselt",
-    "Tijdens een familiediner vertelt iemand tegenover u een verhaal. Halverwege vult uw buurvrouw iets aan en even later reageert iemand aan het andere uiteinde van de tafel. Juist dat heen en weer schakelen maakt een groepsgesprek vermoeiend.",
-    "De MaX 7 gebruikt vier samenwerkende netwerken om onder meer stemmen, omgevingsgeluid en uw eigen stem afzonderlijk te verwerken. Het toestel past de ondersteuning aan terwijl het gesprek verandert.",
-    "Voor de eerste plaats telt voor ons vooral hoe veelzijdig het toestel is. De MaX 7 helpt u een gesprek te volgen als de spreker wisselt én vermindert automatisch galm. Dat komt zowel aan een volle eettafel als in een grote zaal van pas."
-  ],
-  [
-    1,
-    "Als u ook wilt horen wat er om u heen gebeurt",
-    "U wandelt met een vriend langs een drukke straat. U wilt hem verstaan, maar ook horen dat er achter u een fiets aankomt. Zodra u bij een etalage stilstaat en naar hem toe draait, verandert waar u naar luistert.",
-    "De sensoren van de Intent 1 nemen mee hoe u uw hoofd en lichaam beweegt, of u zelf praat en welke geluiden er om u heen zijn. Daarmee schat het toestel in waar uw aandacht ligt. Het geeft spraak extra nadruk en laat tegelijk ruimte voor de omgeving.",
-    "De Intent 1 blinkt uit als u een gesprek wilt volgen én wilt blijven horen wat er om u heen gebeurt. Voor onze allroundkeuze weegt het volgen van meerdere sprekers aan één tafel net iets zwaarder."
-  ],
-  [
-    2,
-    "Als achtergrondlawaai stemmen overstemt",
-    "In een rustig café verstaat u uw tafelgenoot prima. Een uur later zit de zaak vol en moet u steeds vragen wat diezelfde persoon zei. U hoort nog steeds dat er iemand praat, maar de woorden gaan op in het geroezemoes.",
-    "De Sphere heeft een aparte chip die spraak uit het achtergrondgeluid helpt halen, ook als stemmen van verschillende kanten komen. Het toestel herkent bovendien wanneer u van een drukke ruimte naar een rustige omgeving gaat en past de instellingen automatisch aan.",
-    "De Sphere verdient zijn plek vooral op momenten waarop stemmen wegvallen in het lawaai. Als een druk restaurant voor u de lastigste omgeving is, kan die sterke kant belangrijker zijn dan de plek in deze lijst."
-  ],
-  [
-    3,
-    "Als u een klein toestel achter het oor wilt",
-    "Een hoorapparaat draagt u vaak van ’s morgens tot ’s avonds. Zeker als u ook een bril draagt, kan een paar millimeter achter het oor verschil maken. De Vivia combineert een kleine behuizing met extra ondersteuning voor gesprekken in rumoer.",
-    "Een aparte chip helpt stemmen van storende geluiden te onderscheiden. Het doel is dat u uw gesprekspartner makkelijker kunt volgen en tegelijk de sfeer van de ruimte blijft horen, zoals de muziek op de achtergrond.",
-    "De Vivia combineert twee wensen die vaak samengaan: weinig ruimte innemen achter het oor en toch ondersteuning bieden in druk gezelschap. Vooral voor brildragers kan dat kleine formaat de doorslag geven."
-  ],
-  [
-    4,
-    "Als u liever niets achter uw oor draagt",
-    "Bij de Silk zit het hele hoorapparaat in uw gehoorgang. Dat laat de ruimte achter uw oor vrij voor een bril of zonnebril. Ook als u graag een zo onopvallend mogelijk toestel draagt, is dit model het proberen waard.",
-    "De audioloog kiest samen met u een zacht dopje dat bij uw gehoorgang past. Er hoeft dus niet eerst een behuizing op maat gemaakt te worden. U kunt de Silk meteen passen, via de Signia-app bedienen en onderweg in het doosje opladen.",
-    "De Silk is de enige in deze top vijf die volledig in uw oor zit. Dat is een groot voordeel als u niets achter uw oor wilt dragen. De vorm van uw gehoorgang bepaalt wel hoe prettig hij zit. Daarom is hij minder breed inzetbaar als allroundkeuze."
-  ]
-]},
  sociaal:{title:"5 hoorapparaten voor gesprekken in gezelschap",intro:"In een restaurant wilt u uw tafelgenoten horen zonder elk gesprek om u heen te hoeven volgen. Deze vijf modellen pakken die uitdaging verschillend aan.",test:"Ga met drie mensen aan tafel zitten. Laat de sprekers afwisselen en let op of u ook iemand naast u verstaat.",entries:[
  [0,"Wisselende sprekers","De MaX 7 ondersteunt meerdere stemmen in een groep. Dat komt van pas wanneer een gesprek van de ene naar de andere kant van de tafel verschuift."],
  [1,"Meedraaien met uw aandacht","Sensoren registreren uw bewegingen en spraakactiviteit. Zo kan het toestel reageren wanneer u zich naar iemand anders in de groep richt."],
