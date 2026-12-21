@@ -192,6 +192,7 @@ export default function Selection(){
  <div className="sg-cost" aria-live="polite">
  {multi&&"Vanaf "}<strong>{eur(d.price)}</strong> per toestel
  <a href="#prijsuitleg" className="sg-net">{multi?"Vanaf ":""}{net(d)} na tegemoetkoming (65+)*</a>
+ </div>
  <a className="sg-link" href={link(d)}>{multi?"Bekijk "+group.length+" uitvoeringen":"Bekijk toestel"} →</a>
  <label><input type="checkbox" checked={checked} disabled={!checked&&compare.length>=3} onChange={()=>toggle(d)}/> Vergelijken</label>
  </div></article>{i===Math.min(rows.length,3)-1&&help}</Fragment>
