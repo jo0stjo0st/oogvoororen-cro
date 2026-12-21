@@ -199,7 +199,18 @@ const sheet=`
 .sg .editorial .buy label{grid-area:auto}
 .sg .editorial .buy .sg-link{display:flex}
 .sg .editorial .kicker{font-size:15px}
-}`;
+}.sg .editorial .try-it{border-left:3px solid #229775;padding:3px 0 3px 16px;margin:18px 0 0;color:#214c40}
+.sg .editorial .try-it strong{display:block;color:#00664d;margin-bottom:3px}
+@media(min-width:701px){
+.sg .editorial article.full-review{grid-template-columns:minmax(210px,30%) minmax(0,1fr);align-items:start;gap:14px clamp(22px,3vw,44px);padding:clamp(20px,2.4vw,36px)}
+.sg .full-review .copy{grid-column:2;grid-row:1/3;max-width:65ch}
+.sg .full-review .sg-photo{grid-area:1/1;align-self:start;min-height:0}
+.sg .full-review .buy{grid-area:2/1;align-self:start}
+.sg .editorial article.full-review{grid-template-rows:auto 1fr}
+.sg .full-review .kicker{margin-top:0}
+.sg .full-review .copy>p{margin-top:16px}
+}
+`;
 const compact=(s:string)=>s.normalize("NFD").toLowerCase().replace(/[^a-z0-9]/g,"");
 const crosText="Een CROS-zender stuurt geluid van de ene kant naar een hoorapparaat aan uw andere oor. Uw audioloog kan dit met u bespreken als u aan één kant nauwelijks of niets hoort. Welk type zender past, hangt af van het hoorapparaat aan uw andere oor.";
 const faqItems=[["Wat is het verschil tussen Signia Silk en Pure?","Signia Silk is een compact in-het-oor-model. Pure is een toestel met een behuizing achter het oor en een luidspreker in het oor. Welk type geschikt is, hangt af van uw gehoor en voorkeuren."],["Zijn Signia hoorapparaten oplaadbaar?","Veel Signia-modellen zijn oplaadbaar, maar er zijn ook uitvoeringen met vervangbare batterijen. Gebruik het filter om oplaadbare toestellen te bekijken."],["Kan ik een Signia-hoorapparaat eerst proberen?","U kunt uw hoorapparaat 60 dagen vrijblijvend proberen. Een audioloog kan uitleggen hoe het proberen en aanpassen verloopt."],["Hoe kies ik tussen verschillende Signia-techniekniveaus?","Een hoger techniekniveau biedt doorgaans meer mogelijkheden voor complexe luisteromgevingen. Het is verstandig dit af te stemmen op uw gehoor en dagelijkse gebruik."],["Kan ik hulp krijgen bij het kiezen?","Ja. U kunt online een afspraak aanvragen. De afsprakenmedewerker neemt contact met u op om de afspraak te bespreken."]];
@@ -239,11 +250,11 @@ export default function Selection(){
  <nav aria-label="Kruimelpad"><Link href="/experimenten/hoorapparaten-overzicht">Hoorapparaten</Link>　›　{topic?"Toplijst: "+topic[1]:brand||"Alle modellen"}</nav>
 {story?<section className="editorial">
  <header><p className="kicker">Top 5 · {topic?.[1]}</p><h1>{story.title}</h1><p>{story.intro}</p></header>
- {picks(story).map(({device:d,reason,description},i)=>{
+ {picks(story).map(({device:d,reason,description,technology,comparison},i)=>{
  const checked=compare.some(x=>x.slug===d.slug);
- return <article key={d.slug}>
+ return <article className={technology?"full-review":undefined} key={d.slug}>
  <a className="sg-photo" href={link(d)}><b aria-label={"Nummer "+(i+1)}>{i+1}</b><Image src={d.img} alt={d.label} unoptimized priority={i===0} width={400} height={400}/></a>
- <div className="copy"><div><p className="kicker">{reason}</p><h2><a href={link(d)}>{d.brand==="Signia"?"Signia ":""}{d.label}</a></h2></div><p>{description}</p></div>
+ <div className="copy"><div><p className="kicker">{reason}</p><h2><a href={link(d)}>{d.brand==="Signia"?"Signia ":""}{d.label}</a></h2></div><p>{description}</p>{technology&&<p>{technology}</p>}{comparison&&<p className="try-it"><strong>Zo vergelijkt u ze</strong> {comparison}</p>}</div>
  <div className="buy"><div className="sg-cost"><strong>{eur(d.price)}</strong> per toestel<a className="sg-net" href="#prijsuitleg">{net(d)} na tegemoetkoming (65+)*</a></div>
  <a className="sg-link" href={link(d)}>Bekijk toestel →</a>
  <label><input type="checkbox" checked={checked} disabled={!checked&&compare.length>=3} onChange={()=>toggle(d)}/> Vergelijken</label></div>
