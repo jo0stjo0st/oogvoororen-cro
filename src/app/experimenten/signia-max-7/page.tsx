@@ -18,15 +18,15 @@ export const metadata: Metadata = {
 };
 
 const highlights = [
- {slug:"realtime-conversation-enhancement-ai",label:"Spraakverstaan in groepsgesprekken",text:"Volg het gesprek als meerdere mensen om de beurt aan het woord zijn.",mode:"voices"},
- {slug:"dynamic-noise-control-ai",label:"Rumoeronderdrukking",text:"Versta uw gesprekspartner beter bij afleiding door achtergrondgeluid.",mode:"noise"},
- {slug:"auto-echoshield",label:"Echoreductie",text:"Beperk de invloed van galm in ruimtes met harde vloeren en wanden.",mode:"echo"},
+ {slug:"realtime-conversation-enhancement-ai",label:"Aan tafel met familie",text:"Volg het gesprek als meerdere mensen om de beurt aan het woord zijn.",mode:"voices"},
+ {slug:"dynamic-noise-control-ai",label:"In een druk restaurant",text:"Versta uw gesprekspartner beter bij afleiding door achtergrondgeluid.",mode:"noise"},
+ {slug:"auto-echoshield",label:"In een galmende ruimte",text:"Beperk de invloed van galm in ruimtes met harde vloeren en wanden.",mode:"echo"},
 ] as const;
 
 const comparison = [
- ["MaX 7",5,2245,"Meeste ondersteuning in groepsgesprekken · automatische galmreductie · richtinggevoelige ondersteuning tijdens wandelen en autoritten"],
- ["MaX 5",4,2045,"Extra ondersteuning bij wisselende gesprekspartners · afzonderlijk luisterprogramma voor galmende ruimtes"],
- ["MaX 3",2,1700,"Ondersteuning bij groepsgesprekken · demping van plots contactgeluid · automatische omgevingsaanpassing"],
+ ["MaX 7",2245,"Meeste ondersteuning in groepsgesprekken · automatische galmreductie · richtinggevoelige ondersteuning tijdens wandelen en autoritten"],
+ ["MaX 5",2045,"Extra ondersteuning bij wisselende gesprekspartners · afzonderlijk luisterprogramma voor galmende ruimtes"],
+ ["MaX 3",1700,"Ondersteuning bij groepsgesprekken · demping van plots contactgeluid · automatische omgevingsaanpassing"],
 ] as const;
 
 const accessories = [
@@ -43,23 +43,71 @@ const maintenance = [
 
 export default function SigniaMaxProduct(){
  return <><ProductSiteHeader country="NL" productName={maxName} brand={{name:"Signia",href:"https://oogvoororen.nl/hoortoestellen/signia"}}/><main className="wide cro-complete-page" id="main-content">
-  <section id="max-hero" className="cro-complete-hero">
+  <style>{`
+   #max-hero{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);grid-template-areas:"gallery heading" "gallery offer";grid-template-rows:auto 1fr;gap:0 clamp(32px,4vw,68px);align-items:start;margin:12px 0 42px;color:#153a32}
+   #max-hero .cro-complete-image{grid-area:gallery;min-height:0;align-self:stretch;gap:10px;padding:24px 16px 20px;border-radius:26px;background:radial-gradient(ellipse at 58% 30%,#fafcfb 0%,#e8f3ee 85%)}
+   #max-hero .cro-complete-packshot{min-height:0;height:clamp(270px,24vw,330px)}
+   #max-hero .cro-complete-packshot>img{height:100%;mix-blend-mode:multiply}
+   #max-hero [aria-label="Productweergave"]{display:flex;justify-content:center;flex-wrap:wrap;gap:3px;border-radius:16px;background:#ffffffc9;padding:4px}
+   #max-hero [aria-label="Productweergave"] button{min-height:44px;font-size:16px;padding:8px 13px;border:0;border-radius:12px;color:#204e42;background:transparent}
+   #max-hero [aria-label="Productweergave"] button[aria-pressed=true]{color:white;background:#09684f}
+   #max-hero [aria-label="Kies een kleur"]{gap:0;width:100%}
+   #max-hero [aria-label="Kies een kleur"] button{width:min(12.5%,44px);height:44px}
+   #max-hero button[aria-pressed=true]:has(span){outline:2px solid #09684f;outline-offset:-6px}
+   #max-hero small{font-size:15px;color:#405f56}
+   #max-hero .max-heading{grid-area:heading;padding-top:10px}
+   #max-hero h1{font-size:clamp(34px,3.2vw,46px);line-height:1.12;letter-spacing:-.043em;margin:0 0 14px;text-wrap:balance;color:inherit}
+   #max-hero .max-rating{display:inline-flex;align-items:center;gap:8px;color:#09684f;font-size:17px;text-underline-offset:4px}
+   #max-hero .max-offer{grid-area:offer;font-size:18px;line-height:1.55}
+   #max-hero .max-offer p{font-size:inherit;margin:15px 0 18px;color:#344d46}
+   #max-hero .max-price{display:flex;align-items:baseline;gap:0 12px;flex-wrap:wrap;border-top:1px solid #d5e6df;padding-top:16px}
+   #max-hero .max-price strong{font-size:36px;line-height:1.25;letter-spacing:-.04em}
+   #max-hero .max-price a{flex-basis:100%;font-size:17px;color:#00634c;text-decoration:underline;text-underline-offset:4px;margin-top:6px}
+   #max-hero ul{margin:20px 0;gap:8px}
+   #max-hero li{font-size:18px;font-weight:500;line-height:1.45}
+   #max-hero .cro-complete-cta{display:flex;justify-content:center;align-items:center;gap:14px;width:100%;min-height:58px;font-size:19px;border-radius:14px;background:#ffa640;color:#192f26!important;text-decoration:none}
+   #max-hero .cro-complete-cta:hover{background:#ffb85f}
+   #max-hero :focus-visible{outline:3px solid #075541;outline-offset:3px}
+   #main-content:has(#max-hero) .cro-complete-levels li{margin:10px 0;line-height:1.5}
+   @media(max-width:850px){
+    #max-hero{grid-template-columns:100%;grid-template-areas:"heading" "gallery" "offer";grid-template-rows:auto;max-width:620px;margin:0 auto 28px}
+    #max-hero h1{font-size:clamp(28px,7vw,36px);margin-bottom:8px}
+    #max-hero .cro-complete-image{margin:16px 0 0;gap:5px;padding:10px;border-radius:18px}
+    #max-hero .cro-complete-packshot{height:clamp(162px,47vw,245px)}
+    #max-hero .cro-complete-packshot>div{max-width:min(100%,78vw,405px)}
+    #max-hero [aria-label="Productweergave"] button{padding:7px clamp(4px,1.6vw,12px);font-size:15px}
+    #max-hero .max-offer{display:flex;flex-direction:column}
+    #max-hero .max-price{order:-1;border:0}
+    #max-hero .max-offer p{margin-bottom:0}
+    #max-hero ul{margin:14px 0}
+    #max-hero li{font-size:17px}
+   }
+  `}</style>
+  <section id="max-hero" aria-labelledby="max-title">
+   <div className="max-heading">
+    <h1 id="max-title">{maxName}</h1>
+    <a className="max-rating" href="#reviews"><span aria-hidden="true">★</span><strong>9,7 / 10</strong><u>32 beoordelingen</u></a>
+   </div>
    <Gallery/>
-   <div className="cro-complete-hero-copy">
-    <p className="eyebrow">Signia · Multi-adaptive Xperience</p>
-    <h1>{maxName}</h1>
-    <p>Het meest uitgebreide MaX-hoortoestel. Ontwikkeld om spraak te volgen wanneer meerdere mensen praten of de omgeving verandert.</p>
-    <a href="#reviews">★ 9,7 uit 32 beoordelingen ↓</a>
-    <div className="cro-complete-price"><span>All-inprijs per hoortoestel</span><strong>{euros(2245)}</strong><span>Oplader inbegrepen</span><a href="#prijs">Bekijk uw prijs ↓</a></div>
-    <ul className="cro-complete-benefits"><li><span aria-hidden="true">✓</span>Vrijblijvend uitproberen</li><li><span aria-hidden="true">✓</span>Aan huis of in een hoorcentrum</li><li><span aria-hidden="true">✓</span>5 jaar service en garantie</li></ul>
-    <a className="cro-complete-cta" href="#afspraak">Maak een afspraak voor hooradvies</a>
+   <div className="max-offer">
+    <p>De MaX 7 helpt u gesprekken aan tafel te volgen, ook als mensen door elkaar praten.</p>
+    <div className="max-price">
+     <strong>{euros(2245)}</strong><span>per hoortoestel</span>
+     <a href="#prijs">Prijs voor twee toestellen en vergoeding</a>
+    </div>
+    <ul className="cro-complete-benefits">
+     <li><span aria-hidden="true">✓</span>Inclusief oplader en 5 jaar service en garantie</li>
+     <li><span aria-hidden="true">✓</span>Vrijblijvend thuis uitproberen</li>
+     <li><span aria-hidden="true">✓</span>Advies aan huis of in een hoorcentrum</li>
+    </ul>
+    <a className="cro-complete-cta" href="#afspraak">Maak een afspraak <span aria-hidden="true">→</span></a>
    </div>
   </section>
   <nav className={styles.contents} aria-label="Op deze pagina"><a href="#technologie">Technologie</a><a href="#reviews">Reviews</a><a href="#prijs">Prijs</a><a href="#specificaties">Vergelijken</a><a href="#accessoires">Accessoires</a><a href="#afspraak">Afspraak</a></nav>
   <section className="cro-complete-section" id="technologie">
-   <p className="eyebrow">Over dit toestel</p><h2>Wat maakt de Signia MaX 7 bijzonder?</h2>
-   <p className="cro-complete-lead">Volg wisselende stemmen in een gesprek, beperk hinderlijk achtergrondgeluid en blijf verbonden met uw telefoon. Bekijk per functie hoe het toestel reageert.</p>
-   <div className="cro-complete-cards">{highlights.map(({slug,label,text,mode})=><article key={slug}><Visual mode={mode} stage={1}/><h3><Link className="underline" href={label==="Rumoeronderdrukking" ? productTechnologyHref("pure-max-7","rumoeronderdrukking")! : maxRoute+"/"+slug}>{label}</Link></h3><p>{text}</p></article>)}</div>
+   <p className="eyebrow">Over dit toestel</p><h2>Hoe helpt de MaX 7 in gezelschap?</h2>
+   <p className="cro-complete-lead">Kies een situatie en bekijk hoe het toestel het geluid aanpast.</p>
+   <div className="cro-complete-cards">{highlights.map(({slug,label,text,mode})=><article key={slug}><Visual mode={mode} stage={1}/><h3><Link className="underline" href={mode==="noise" ? productTechnologyHref("pure-max-7","rumoeronderdrukking")! : maxRoute+"/"+slug}>{label}</Link></h3><p>{text}</p></article>)}</div>
    <div className="mt-6">
     <p><a className="cro-complete-textlink" href="#specificaties">Vergelijk alle specificaties →</a></p>
     <details><summary>Omschrijving</summary><p>De Pure Charge&amp;Go MaX 7 is het topmodel van Signia MaX. Vier gespecialiseerde netwerken werken samen aan het verwerken van spraak, achtergrondgeluid, de luistersituatie en uw eigen stem. Zo kan het toestel de verwerking aanpassen als sprekers wisselen of als het drukker wordt om u heen.</p><p>Het toestel is oplaadbaar en wordt geleverd met een oplader. Via OneConnect kunt u met geschikte apparaten telefoneren en audio streamen. Er is ook een luisterspoel voor ringleidingen.</p></details>
@@ -77,7 +125,13 @@ export default function SigniaMaxProduct(){
   <section className="cro-complete-section" id="prijs"><p className="eyebrow">Prijs en vergoeding</p><h2>Wat kost de Signia MaX 7?</h2><PriceChoice/></section>
   <section className="cro-complete-section" id="specificaties">
    <p className="eyebrow">Vergelijk de MaX-serie</p><h2>Welke Signia MaX past bij u?</h2><p>De sterren geven aan hoe uitgebreid de ondersteuning voor groepsgesprekken is volgens Signia.</p>
-   <div className="cro-complete-levels">{comparison.map(([name,score,price,description])=><article key={name}><h3>{name}</h3><span className="encanta-stars" role="img" aria-label={score+" van 5 sterren"}>{"★".repeat(score)}<span>{"☆".repeat(5-score)}</span></span><p>{description}</p><strong>{euros(price)} per toestel</strong></article>)}</div>
+   <div className="cro-complete-levels">
+    {comparison.map(([name,price,description])=><article key={name}>
+     <h3>{name}</h3>
+     <strong>{euros(price)} per toestel</strong>
+     <ul className="list-disc pl-5">{description.split(" · ").map(feature=><li key={feature}>{feature.charAt(0).toUpperCase()+feature.slice(1)}</li>)}</ul>
+    </article>)}
+   </div>
    <details><summary>Bekijk alle technische specificaties</summary>
     <p>Basis, Geavanceerd en Ultiem geven per functie het verschil tussen deze drie uitvoeringen aan. Klik op een specificatie met een link voor uitleg over de uitvoering van Signia.</p>
     <div className="cro-complete-table"><table aria-label="Vergelijk de specificaties van Signia MaX 7, 5 en 3">
