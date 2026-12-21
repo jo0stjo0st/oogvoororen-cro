@@ -108,6 +108,14 @@ const sheet=`
 .sg-types small{display:inline;margin-left:10px}
 .sg-types img,.sg-types svg{height:46px;width:46px}
 .sg-tools{padding:12px 0}
+.sg-tools select{width:auto;min-width:0;padding-right:28px}
+.sg-tools input,.sg label input,.sg-tools select,.sg label{margin:0}
+.sg .sg-data label input{min-height:0;padding:0}
+.sg-grid>p{grid-column:1/-1}
+.sg .sg-tools input[type=checkbox]{min-height:0;padding:0}
+.sg article .sg-link{align-self:stretch}
+.sg .sg-data label{font-weight:500}
+@media(min-width:931px){.sg-tools input[type=search]{width:32%}}
 .sg>.wide #modellen>.sg-count{margin:8px 0}
 .sg-grid{margin:8px 0 20px}
 .sg-toggle{display:none}
@@ -151,8 +159,8 @@ const sheet=`
 .sg-options{grid-column:1/-1;justify-content:flex-start;margin:3px 0;gap:7px}
 .sg-options button{min-width:0;width:44px;flex-shrink:1}
 .sg-options span{width:30%;flex-shrink:1;text-align:center}
-.sg-data label{grid-area:6/1;margin:0;gap:4px;font-size:14px;flex-direction:column;line-height:1.15}
-.sg .sg-link{grid-area:6/2;min-height:48px;font-size:17px;padding:8px}
+.sg .sg-data label{grid-area:6/1;margin:0;gap:4px;font-size:14px;flex-direction:column;line-height:1.15}
+.sg .sg-data .sg-link{grid-area:6/2;min-height:48px;font-size:17px;padding:8px}
 .sg-help{margin:10px 0 22px}
 .sg-bar>div{gap:10px;width:96%;font-size:15px}.sg-bar .sg-action{padding:9px;min-height:46px}.sg-row img{display:none}
 
@@ -190,6 +198,7 @@ const families=[...new Set(["Pure Charge&Go MaX","Silk Charge&Go IX","Active Min
 const compact=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]/g,"");
 const priceFloor=Math.min(...models.map(d=>d.price));
 const categoryPhotos=[2,2,0];
+const crosText="Een CROS-zender stuurt geluid van de ene kant naar een hoorapparaat aan uw andere oor. Uw audioloog kan dit met u bespreken als u aan één kant nauwelijks of niets hoort. Welk type zender past, hangt af van het hoorapparaat aan uw andere oor.";
 const faqItems=[["Wat is het verschil tussen Signia Silk en Pure?","Signia Silk is een compact in-het-oor-model. Pure is een toestel met een behuizing achter het oor en een luidspreker in het oor. Welk type geschikt is, hangt af van uw gehoor en voorkeuren."],["Zijn Signia hoorapparaten oplaadbaar?","Veel Signia-modellen zijn oplaadbaar, maar er zijn ook uitvoeringen met vervangbare batterijen. Gebruik het filter om oplaadbare toestellen te bekijken."],["Kan ik een Signia-hoorapparaat eerst proberen?","U kunt uw hoorapparaat 60 dagen vrijblijvend proberen. Een audioloog kan uitleggen hoe het proberen en aanpassen verloopt."],["Hoe kies ik tussen verschillende Signia-techniekniveaus?","Een hoger techniekniveau biedt doorgaans meer mogelijkheden voor complexe luisteromgevingen. Het is verstandig dit af te stemmen op uw gehoor en dagelijkse gebruik."],["Kan ik hulp krijgen bij het kiezen?","Ja. U kunt online een afspraak aanvragen. De afsprakenmedewerker neemt contact met u op om de afspraak te bespreken."]];
 
 export default function Selection(){
@@ -207,7 +216,7 @@ export default function Selection(){
  const toggle=(d:Model)=>setCompare(old=>old.some(x=>x.slug===d.slug)?old.filter(x=>x.slug!==d.slug):old.length<3?[...old,d]:old);
  const chosen=compare.map(d=>d.label).join(", ");
  const help=<aside className="sg-help"><Image src="/images/audicien-aan-huis/advies-aan-huis.webp" alt="Persoonlijk advies bij u thuis" width={760} height={510}/><div><h2>Twijfelt u tussen twee modellen?</h2><p>Onze audioloog helpt u vergelijken. In Berchem, in één van onze 16 andere hoorcentra of gewoon bij u thuis.</p><a className="sg-action" href="#afspraak">Maak een afspraak →</a></div></aside>;
- return <><ProductSiteHeader/><main id="main-content" className="sg">
+ return <><ProductSiteHeader hideBreadcrumb productName="Signia"/><main id="main-content" className="sg">
  <style>{sheet}</style>
  <div className="wide">
  <nav aria-label="Kruimelpad"><Link href="/experimenten/hoorapparaten-overzicht">Hoorapparaten</Link>　›　Signia</nav>
@@ -233,7 +242,7 @@ export default function Selection(){
  <div className="sg-count"><span role="status">{rows.length} {rows.length===1?"serie":"series"} · {rows.flat().length} uitvoeringen</span>
  {(kind!==0||power||search)&&<button onClick={reset}>Wis filters ×</button>}</div>
  <div className="sg-grid">
- {rows.length===0&&<p>{compact(search).includes("cros")?<a href="#cros" onClick={()=>document.getElementById("cros")?.setAttribute("open","")}>Lees wanneer een CROS-zender past bij uw hoorapparaat →</a>:"Geen resultaten. Kies een ander type of wis uw filters."}</p>}
+ {rows.length===0&&<p>{compact(search).includes("cros")?<>{crosText} <a className="underline" href="#afspraak">Vraag advies →</a></>:"Geen resultaten. Kies een ander type of wis uw filters."}</p>}
  {rows.slice(0,more?undefined:6).map((group,i)=>{
  const first=group[0],d=group.find(x=>x.slug===picked[first.family])??first;
  const checked=compare.some(x=>x.slug===d.slug);
@@ -254,9 +263,9 @@ export default function Selection(){
  })}
  </div>
  {rows.length>6&&!more&&<button className="sg-more" onClick={()=>setMore(true)}>Bekijk alle {rows.length} series ↓</button>}
- {compare.length===0&&<a href="#modellen" className="sg-mobile" onClick={()=>setFilters(true)}>Filteren en sorteren ↑</a>}
+ {compare.length===0&&rows.length>1&&<a href="#modellen" className="sg-mobile" onClick={()=>setFilters(true)}>Filteren en sorteren ↑</a>}
  </section>
- <section className="sg-faq"><h2>Veelgestelde vragen over Signia</h2><details id="cros"><summary>Wanneer komt een CROS-zender in beeld?</summary><p>Een CROS-zender stuurt geluid van de ene kant naar een hoorapparaat aan uw andere oor. Uw audioloog kan dit met u bespreken als u aan één kant nauwelijks of niets hoort. Welk type zender past, hangt af van het hoorapparaat aan uw andere oor.</p><a className="underline" href="#afspraak">Vraag advies aan een audioloog →</a></details><details id="prix"><summary>Hoe lees ik de prijs per hoorapparaat?</summary><p>De prijs geldt voor één toestel op het gekozen niveau. Een eventuele tegemoetkoming van uw mutualiteit is nog niet afgetrokken. Selecteer een toestel voor de prijsberekening.</p></details>{faqItems.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
+ <section className="sg-faq"><h2>Veelgestelde vragen over Signia</h2><details id="cros"><summary>Wanneer komt een CROS-zender in beeld?</summary><p>{crosText}</p><a className="underline" href="#afspraak">Vraag advies aan een audioloog →</a></details><details id="prix"><summary>Hoe lees ik de prijs per hoorapparaat?</summary><p>De prijs geldt voor één toestel op het gekozen niveau. Een eventuele tegemoetkoming van uw mutualiteit is nog niet afgetrokken. Selecteer een toestel voor de prijsberekening.</p></details>{faqItems.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
  </div>
  <section className="cro-signia-appointment" id="afspraak"><div className="wide cro-signia-appointment-grid"><div id="rendezvous"><h2>Persoonlijk advies over Signia</h2><p>Een audioloog helpt u kiezen op basis van uw gehoor, dagelijkse situaties en budget. Wij bellen u om de afspraak te plannen.</p>{chosen&&<p>Uw selectie: {chosen}</p>}</div><div className="cro-signia-form"><CompactAppointmentForm interest={chosen||"Signia hoorapparaten"}/></div></div></section>
  {compare.length>0&&<div className="sg-bar"><div className="wide"><span>{compare.length} van 3</span><button onClick={()=>setCompare([])}>Wissen</button><button className="sg-action" onClick={()=>dialog.current?.showModal()}>{compare.length===1?"Bekijk selectie":"Vergelijk nu"} →</button></div></div>}
