@@ -8,7 +8,8 @@ import {CompactAppointmentForm} from "@/features/appointments/compact-form";
 import Image from "next/image";
 import {stories,picks} from "./stories";
 
-import {eur,types,descriptions,net,conditions} from "../signia-overzicht-v3/catalog";
+import {DeviceCard} from "./device-card";
+import {eur,types,net,conditions} from "../signia-overzicht-v3/catalog";
 import {useSearchParams} from "next/navigation";
 import {logos} from "./products";
 import {base,devices,lists,families,type Model,link,typeOf,rechargeable,explain} from "./selection-data";
@@ -297,22 +298,12 @@ export default function Selection(){
  <div className="sg-grid">
  {rows.length===0&&<p>{compact(search).includes("cros")?<>{crosText} <a className="underline" href="#afspraak">Vraag advies →</a></>:"Geen resultaten. Kies een ander type of wis uw filters."}</p>}
  {rows.slice(0,more?undefined:6).map((group,i)=>{
- const cheapest=group[0],multi=group.length>1;
+ const cheapest=group[0];
  const d=cheapest.family==="Pure Charge&Go MaX" ? (group.find(model=>model.level==="7") ?? cheapest) : cheapest;
  const checked=compare.some(x=>x.slug===d.slug);
- return <Fragment key={d.family}><article>
- <a href={link(d)} className="sg-photo"><Image priority={i===0} src={d.img} unoptimized alt={d.label} width={400} height={400}/></a>
- <div className="sg-data">
- <small>{types[typeOf(d)]} · {rechargeable(d)?"Oplaadbaar":"Batterij"}</small>
- <h3><a href={link(d)}>{d.brand==="Signia"?"Signia ":""}{group.length===1?d.label:d.family}</a></h3>
- <p>{multi?descriptions[d.family]??explain(d):explain(d)}</p>
- <div className="sg-cost" aria-live="polite">
- {multi&&"Vanaf "}<strong>{eur(cheapest.price)}</strong> per toestel
- <a href="#prijsuitleg" className="sg-net">{multi?"Vanaf ":""}{net(cheapest)} na tegemoetkoming (65+)*</a>
- </div>
- <a className="sg-link" href={link(d)}>{multi?"Bekijk "+group.length+" uitvoeringen":"Bekijk toestel"} →</a>
+ return <Fragment key={d.family}><DeviceCard group={group} device={d} priority={i===0}>
  <label><input type="checkbox" checked={checked} disabled={!checked&&compare.length>=3} onChange={()=>toggle(d)}/> Vergelijken</label>
- </div></article>{i===Math.min(rows.length,4)-1&&help}</Fragment>
+ </DeviceCard>{i===Math.min(rows.length,4)-1&&help}</Fragment>
  })}
  </div>
  {rows.length>6&&!more&&<button className="sg-more" onClick={()=>setMore(true)}>Bekijk alle {rows.length} series ↓</button>}
