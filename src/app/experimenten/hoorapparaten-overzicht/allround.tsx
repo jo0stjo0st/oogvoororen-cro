@@ -13,7 +13,7 @@ const models=[
     "price": "€ 2.245,00",
     "copy": [
       "Gesprekken met meerdere mensen",
-      "De audiciens van Oogvoororen zetten de MaX 7 op één vanwege de combinatie van spraakverwerking en veelzijdigheid. Vooral wanneer verschillende mensen aan tafel het woord nemen en er ook omgevingsgeluid is, komt die combinatie van pas.",
+      "Aan een drukke tafel neemt de ene persoon het woord van de andere over. Ondertussen praten mensen aan de tafel naast u door. De MaX 7 past de geluidsverwerking aan zodra het gesprek verandert. Zo helpt hij u de draad te houden als iemand anders begint te praten.",
       "Vier gespecialiseerde neurale netwerken werken tegelijk. Ze analyseren gesprekken, uw eigen stem, geluiden om u heen en storend lawaai. Het toestel stemt de verwerking daarvan voortdurend op elkaar af. De MaX 7 is oplaadbaar en heeft Bluetooth. De Pure Charge&Go MaX won in 2026 de Hearing Technology Innovator Award voor RIC-hoortoestellen."
     ],
     "review": {
@@ -68,7 +68,7 @@ const models=[
     "copy": [
       "Spraak in een lawaaierige omgeving",
       "De EON Sphere E90 staat op vier vanwege zijn prestaties in rumoer. De HYPERSONIC AI-chip helpt spraak van achtergrondgeluid te scheiden, ook als verschillende mensen vanuit andere richtingen praten.",
-      "AutoSense OS AI 8.0 past de instellingen aan de luisteromgeving aan. Ten opzichte van de Infinio Ultra Sphere is dit model 25% kleiner en 20% lichter. Het ondersteunt ook Auracast. De audiciens zien de EON vooral als een verfijning van de eerdere Sphere-techniek."
+      "AutoSense OS AI 8.0 past de instellingen aan de luisteromgeving aan. Ten opzichte van de Infinio Ultra Sphere is dit model 25% kleiner en 20% lichter. Het ondersteunt ook Auracast. De vernieuwing zit dus vooral in het kleinere formaat, het lagere gewicht en de extra verbindingsmogelijkheden."
     ],
     "review": {
       "name": "Luc",
@@ -98,7 +98,7 @@ const models=[
     "copy": [
       "De eerste keuze met vergoeding",
       "De Audio Service R LI 7.8 verwerkt spraak en omgevingsgeluid apart. Daardoor kan het toestel stemmen extra nadruk geven terwijl u de omgeving blijft horen. Het herkent ook uw eigen stem om die natuurlijker te laten klinken.",
-      "De oplaadbare accu gaat ongeveer 28 uur mee. Met een geschikte iPhone of Android-telefoon kunt u rechtstreeks geluid streamen. Binnen de vergoedingscategorie waarderen de audiciens vooral de combinatie van klank, spraakverstaan en gebruiksgemak."
+      "De oplaadbare accu gaat ongeveer 28 uur mee. Met een geschikte iPhone of Android-telefoon kunt u rechtstreeks geluid streamen. Binnen de vergoedingscategorie combineert dit model zo ondersteuning voor gesprekken met het gemak van opladen en streamen."
     ],
     "review": {
       "name": "jan",
@@ -136,7 +136,7 @@ function Entry({index}:{index:number}){
  <div><p className="kicker">{copy[0]}</p><h2><a href={url}>{name}</a></h2></div>
  <p>{copy[1]}</p><p>{copy[2]}</p>
  {review?<figure className="rank-note">
- <blockquote>“{review.quote}”</blockquote>
+ <strong>Ervaring van een klant</strong><blockquote>“{review.quote}”</blockquote>
  <figcaption>{review.name} · {review.date} · <a className="underline" href={review.href}>{review.count===1?"Lees de review":"Lees alle "+review.count+" reviews"}</a></figcaption>
  </figure>:<p className="rank-note">Voor dit toestel is nog geen klantreview geplaatst.</p>}
  </div>
@@ -155,14 +155,15 @@ export default function Allround({sheet}:{sheet:string}){
  <div className="wide"><nav aria-label="Kruimelpad"><Link href={base}>Hoorapparaten</Link>　›　Allround</nav>
  <section className="editorial">
  <header><p className="kicker">Top 5 · Nederland</p><h1>De 5 beste allround hoortoestellen van 2026</h1>
- <p>Onze audiciens kiezen de Signia Pure Charge&amp;Go MaX 7 als beste allrounder, gevolgd door de Widex Allure AI 440 en de Oticon Reveal 1. Welk toestel bij u past, hangt af van uw gehoorverlies, uw dagelijkse luistersituaties en uw budget.</p>
+ <p>Hoe goed verstaat u iemand aan een volle tafel? Hoe natuurlijk klinkt muziek? En zit het toestel aan het einde van de dag nog prettig? In deze top 5 leest u hoe de modellen van elkaar verschillen en wat klanten er in het dagelijks gebruik van merken.</p>
+ <p>De <strong>Signia Pure Charge&amp;Go MaX 7</strong> staat op één vanwege de manier waarop hij gesprekken met wisselende sprekers in rumoer ondersteunt. Bij de Widex Allure AI 440 valt vooral de muziekweergave op en bij de Oticon Reveal 1 de balans tussen stemmen en omgevingsgeluid.</p>
  <p>U ziet hier de Nederlandse prijzen. <a className="underline" href="#vergoeding">Bekijk ook onze twee keuzes met zorgvergoeding ↓</a></p></header>
  {[0,1,2,3,4].map(i=><Entry index={i} key={i}/>)}
  <header id="vergoeding"><h2>Onze keuzes met zorgvergoeding</h2><p>Deze twee hoortoestellen vallen in categorie 5. De bedragen zijn vanafprijzen per toestel na vergoeding in Nederland.</p></header>
  {[5,6].map(i=><Entry index={i} key={i}/>)}
- <div className="reading"><h2>Zo beoordelen onze audiciens de toestellen</h2>
- <p>Hoe klinkt een vertrouwde stem thuis? En hoe goed blijft die verstaanbaar in een druk restaurant? Onze gediplomeerde audiciens beoordelen de geluidskwaliteit en het verstaan van spraak in rumoer. Daarnaast wegen draagcomfort, batterijduur en de verhouding tussen prijs en kwaliteit mee.</p>
- <p>Oogvoororen vergelijkt in Nederland meer dan 800 hoortoestellen van verschillende merken. Onze audiciens adviseren u merkonafhankelijk.</p>
+ <div className="reading"><h2>Hoe komt de top 5 tot stand?</h2>
+ <p>De ranglijst van Oogvoororen draait om vijf punten: geluidskwaliteit, spraak verstaan in rumoer, draagcomfort, batterijduur en prijs-kwaliteitverhouding. Bij het samenstellen van de lijst kijken onze audiciens naar de techniek én naar alledaagse situaties, van een gesprek thuis tot een etentje in een druk restaurant.</p>
+ <p>De klantreviews laten zien hoe individuele dragers hun toestel ervaren. Bij elk citaat vindt u de datum en een link naar de beoordelingen van dat model.</p>
  <h2>Welke situatie is voor u belangrijk?</h2>
  <div className="topics">{[["Tv en gesprekken thuis","bluetooth"],["Onzichtbare toestellen","onzichtbaar"],["Oplaadbare toestellen","oplaadbaar"],["Met vergoeding","met-vergoeding"],["In het oor","de-beste-in-het-oor-hoortoestellen"]].map(([label,path])=><a key={path} href={"https://oogvoororen.nl/hoortoestellen/"+path}>{label} →</a>)}</div>
  <h2>Wat zeggen de Consumentenbond en Radar?</h2><p>Hun onderzoeken naar de aanschaf van hoortoestellen gaan onder meer over kosten, vergoedingen, keuzevrijheid en de kwaliteit van het advies. Sommige testresultaten van de Consumentenbond zijn alleen voor leden beschikbaar.</p>
