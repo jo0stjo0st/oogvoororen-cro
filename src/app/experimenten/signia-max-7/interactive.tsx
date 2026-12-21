@@ -42,11 +42,19 @@ export function Gallery({name:deviceName=maxName}:{name?:string}={}){
 
 export function PriceChoice({price=2245,be=false}:{price?:number;be?:boolean}={}){
  const [count,setCount]=useState(1);
- return <div className="cro-complete-calc">
-  <div className="cro-complete-calc-controls"><fieldset><legend>Aantal {be?"hoorapparaten":"hoortoestellen"}</legend>{[1,2].map(n=><button type="button" key={n} aria-pressed={count===n} onClick={()=>setCount(n)}>{n===1?"Eén":"Twee"}</button>)}</fieldset>
-  {be?<p>{conditions}</p>:<><p>De getoonde all-inprijs is de toestelprijs. Bespreek uw eventuele vergoeding met uw audicien.</p>
-  <a className="cro-complete-textlink" href="https://oogvoororen.nl/vergoedingen">Meer over vergoedingen →</a></>}</div>
-  <div className="cro-complete-calc-result" aria-live="polite"><span>All-inprijs {count===1?"voor één toestel":"voor twee toestellen"}</span><strong>{euros(count*price)}</strong>{be&&<><span>Tegemoetkoming 65+ − {money(allowance(count))}</span><span>Indicatieve eigen opleg</span><strong>{money(count*price-allowance(count))}</strong></>}<span>Oplader, 5 jaar service en garantie inbegrepen.</span></div>
+ const total=count*price;
+ return <div className="mx-bill">
+  <fieldset><legend>Aantal {be?"hoorapparaten":"hoortoestellen"}</legend>
+   <div>{[1,2].map(n=><button type="button" key={n} aria-pressed={count===n} onClick={()=>setCount(n)}>{n===1?"1 toestel":"2 toestellen"}</button>)}</div>
+  </fieldset>
+  <dl aria-live="polite" aria-atomic="true">
+   <div><dt>{count} × {euros(price)}</dt><dd>{money(total)}</dd></div>
+   {be&&<div><dt>Tegemoetkoming (65+)</dt><dd>− {money(allowance(count))}</dd></div>}
+   <div><dt>{be?"Uw eigen opleg":"Totaalprijs"}<small>{be?"Indicatie":"Vóór eventuele vergoeding"}</small></dt><dd>{money(be?total-allowance(count):total)}</dd></div>
+  </dl>
+  <footer>Inclusief oplader, 5 jaar service en garantie.
+   {be?<small>{conditions}</small>:<a href="https://oogvoororen.nl/vergoedingen">Meer over vergoedingen →</a>}
+  </footer>
  </div>;
 }
 

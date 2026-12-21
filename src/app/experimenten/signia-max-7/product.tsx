@@ -43,6 +43,25 @@ const advice:Record<string,string>={
  "5":"De MaX 5 biedt extra hulp bij wisselende sprekers. Voor ruimtes met galm kiest u een apart programma.",
  "7":"De MaX 7 biedt de meeste hulp bij groepsgesprekken en vermindert galm automatisch."
 };
+function Stars({rating}:{rating:string}){
+ const score=Number(rating.replace(",","."))/2;
+ return <span role="img" aria-label={score.toLocaleString("nl-NL")+" van 5 sterren"} style={{display:"inline-flex",verticalAlign:"middle"}}>
+  {[0,1,2,3,4].map(n=><svg key={n} width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+   <path d="M12 1 15.4 8.1 23.3 9.2 17.6 14.8 19 22.6 12 18.9 5 22.6 6.4 14.8 .7 9.2 8.6 8.1Z" fill="#d9e1df"/>
+   <svg width={24*Math.max(0,Math.min(1,score-n))} height="24" overflow="hidden"><path d="M12 1 15.4 8.1 23.3 9.2 17.6 14.8 19 22.6 12 18.9 5 22.6 6.4 14.8 .7 9.2 8.6 8.1Z" fill="#cf8200"/></svg>
+  </svg>)}
+ </span>;
+}
+
+function Documents({items}:{items:[string,string][]}){
+ return <ul className="mx-docs">{items.map(([name,url])=><li key={url}>
+  <a href={url}><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg>
+   <span>{name}</span><small>PDF</small>
+   <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 19 19 5M6 5h13v13"/></svg>
+  </a>
+ </li>)}</ul>;
+}
+
 export function MaxProduct({country,level}:{country:"BE"|"NL";level:string}){
  const be=country==="BE";
  const comparison=levels.map(([name,price,description])=>{
@@ -54,10 +73,7 @@ export function MaxProduct({country,level}:{country:"BE"|"NL";level:string}){
  const maxName="Signia "+device.label;
  const liveProduct=(be?"https://oogvoororen.be/hoorapparaat/":"https://oogvoororen.nl/hoortoestel/")+device.slug;
  const [rating,reviews]=device.rating.split(" / ");
- const starsOutOfFive=Number(rating.replace(",","."))/2;
- const stars=<span role="img" aria-label={starsOutOfFive.toLocaleString("nl-NL")+" van 5 sterren"} style={{display:"inline-block",position:"relative",color:"#cddbd6",fontSize:21,lineHeight:1.2,whiteSpace:"nowrap",verticalAlign:"middle"}}>
-  ★★★★★<span aria-hidden="true" style={{position:"absolute",inset:0,width:starsOutOfFive*20+"%",overflow:"hidden",color:"#c37a00"}}>★★★★★</span>
- </span>;
+ const stars=<Stars rating={rating}/>;
  const profession=be?"audioloog":"audicien";
  const product=be?"hoorapparaat":"hoortoestel";
  return <><ProductSiteHeader country={country} productName={maxName} brand={{name:"Signia",href:be?"/experimenten/signia-overzicht-v3":"https://oogvoororen.nl/hoortoestellen/signia"}}/><main className="wide cro-complete-page" id="main-content">
@@ -109,6 +125,28 @@ export function MaxProduct({country,level}:{country:"BE"|"NL";level:string}){
     #max-hero ul{margin:14px 0}
     #max-hero li{font-size:17px}
    }
+ 
+   #prijs .mx-bill{max-width:760px;background:white;border:1px solid #cbded7;border-radius:20px;overflow:hidden;font-size:18px;line-height:1.45;--pad:clamp(16px,4vw,32px)}
+   .mx-bill fieldset,.mx-bill footer{padding:22px var(--pad);border:0;margin:0}
+   .mx-bill legend{float:left;width:100%;margin-bottom:12px;font-weight:700}
+   .mx-bill fieldset div{clear:both;display:flex;gap:10px}
+   .mx-bill button{flex:1;min-height:50px;border-radius:12px;border:1px solid #94b9ac;cursor:pointer;font-weight:650;color:#075e49}
+   .mx-bill button[aria-pressed=true]{background:#07644f;color:white;border-color:#07644f}
+   .mx-bill dl{margin:0;font-variant-numeric:tabular-nums}
+   .mx-bill dl>div{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin:0 var(--pad);padding:14px 0;border-top:1px solid #dce8e4}
+   .mx-bill dd{margin:0 0 0 auto;white-space:nowrap;font-weight:650}
+   .mx-bill dl>div:last-child{background:#e2f5ee;color:#005542;font-weight:700;font-size:20px;margin:6px 0 0;padding:20px var(--pad)}
+   .mx-bill dl>div:last-child dd{font-size:clamp(24px,4vw,32px);font-weight:750}
+   .mx-bill small,.mx-bill footer a{display:block;font-weight:400;font-size:16px}
+   .mx-bill footer small,.mx-bill footer a{margin-top:8px;color:#425f56}
+   .mx-bill footer a{text-decoration:underline;color:#00634c}
+   #main-content .mx-docs{list-style:none;padding:0;margin:18px 0;border:1px solid #d3e3dd;border-radius:14px;overflow:hidden}
+   #main-content .mx-docs li{margin:0;padding:0}
+   .mx-docs li+li{border-top:1px solid #d3e3dd}
+   #main-content .mx-docs a{display:grid;grid-template-columns:24px 1fr auto 20px;align-items:center;gap:10px;padding:17px 12px;color:#00634c;font-size:18px;line-height:1.4;text-decoration:none;background:white}
+   #main-content .mx-docs a:is(:hover,:focus-visible){background:#e7f6f0;outline-offset:-3px}
+   .mx-docs small{font-size:14px;font-weight:700}
+   @media(max-width:480px){#main-content .mx-docs a{grid-template-columns:24px 1fr 20px;row-gap:2px}.mx-docs small{grid-column:2}.mx-docs svg:last-child{grid-area:1/3/3/4}.mx-bill dl>div:not(:last-child) dt{flex:1;min-width:120px;overflow-wrap:anywhere}}
   `}</style>
   <section id="max-hero" aria-labelledby="max-title">
    <div className="max-heading">
@@ -173,12 +211,12 @@ export function MaxProduct({country,level}:{country:"BE"|"NL";level:string}){
       <tr><th className="encanta-spec-group" scope="rowgroup" colSpan={4}>{group.label}</th></tr>
       {group.rows.map(({label,values,detail})=><tr key={label}>
        <th scope="row">{detail?<Link className="underline" href={label==="Rumoeronderdrukking" ? productTechnologyHref("pure-max-7","rumoeronderdrukking")! : maxRoute+"/"+detail}>{label}</Link>:label}</th>
-       {values.map((value,i)=><td key={models[i]}>{value}</td>)}
+       {values.map((value,i)=><td key={models[i]}>{label==="Reviews"?<><Stars rating={comparison[i].device.rating.split(" / ")[0]}/><div>{comparison[i].device.rating.split(" / ")[1].replace("reviews","beoordelingen")}</div></>:value}</td>)}
       </tr>)}
      </tbody>)}
     </table></div>
    </details>
-   <details><summary>Handleidingen en productdocumenten</summary><div className="download-links"><a href={manual}>Handleiding Pure Charge&amp;Go MaX (PDF) ↓</a><a href="/documents/signia-max-7-productbrochure.pdf" download>Consumentenbrochure MaX 7 (PDF) ↓</a></div></details>
+   <details><summary>Handleidingen en productdocumenten</summary><Documents items={[["Handleiding Pure Charge&Go MaX",manual],["Consumentenbrochure MaX 7","/documents/signia-max-7-productbrochure.pdf"]]}/></details>
    <div className="mt-3 border-t border-[#dfe8e1] pt-5"><div className="flex items-center gap-3"><Image unoptimized src={cdn+"sZTcZFko7xpct61F1IvJ1zKgrXe7n2jgZqUtdhWd.png"} width={48} height={48} alt=""/><h3>Signia One-app</h3></div><p>Pas het volume aan, wissel van luisterprogramma en controleer de batterijstatus op uw telefoon.</p><AppDownloads/><p className="mt-4"><Link className="underline" href={maxRoute+"/signia-one"}>Lees hoe Signia One werkt →</Link></p></div>
   </section>
   <ProductAccessories
@@ -197,7 +235,7 @@ export function MaxProduct({country,level}:{country:"BE"|"NL";level:string}){
   <Appointment interest={maxName} country={country} url={liveProduct}/>
   <section className="cro-complete-section" id="voor-audiciens"><details className="!border-0 !p-0">
    <summary className="flex cursor-pointer items-center justify-between gap-4"><h2 className="!m-0">Voor {be?"audiologen":"audiciens"}</h2><span aria-hidden="true">⌄</span></summary>
-   <div className="download-links mt-6"><a href={datasheet}>Specsheet ↓</a><a href={datasheet+"#page=4"}>Aanpasbereik per receiver ↓</a><a href={featureSheet}>Functieoverzicht MaX 7, 5 en 3 ↓</a></div>
+   <Documents items={[["Technisch datablad",datasheet],["Aanpasbereik per receiver",datasheet+"#page=4"],["Functieoverzicht MaX 7, 5 en 3",featureSheet]]}/>
    <h3 className="mt-7">Tips &amp; tricks</h3>
    <details><summary>Wanneer zijn Dynamic AI Focus Streams beschikbaar?</summary><p>Het functieoverzicht specificeert deze voor bilaterale aanpassingen met actieve e2e-koppeling. MaX 7 heeft drie streams, MaX 5 één.</p></details>
    <details><summary>Hoe vergelijk ik het aanpasbereik van de receivers?</summary><p>Gebruik de grafieken voor S, M, P en HP in het datablad. Neem de gekozen akoestische koppeling mee bij de verificatie.</p></details>
