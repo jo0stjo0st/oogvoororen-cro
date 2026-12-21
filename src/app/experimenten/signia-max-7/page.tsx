@@ -41,7 +41,15 @@ const maintenance = [
  ["Signia Sleeves 3.0","signia-sleeves-30"],["Signia Filter 3.0","signia-filter-30"],["Signia Concha Locks 3.0","signia-concha-locks-30"],["Signia RIC Moulds","signia-ric-moulds"],
 ];
 
-export default function SigniaMaxProduct(){
+import {Detail} from "../signia-overzicht-v3/detail";
+import {models as catalog} from "../signia-overzicht-v3/catalog";
+
+export default async function SigniaMaxProduct({searchParams}:{searchParams:Promise<{niveau?:string}>}){
+ const {niveau}=await searchParams;
+ if(niveau==="3"||niveau==="5"){
+  const device=catalog.find(d=>d.family==="Pure Charge&Go MaX"&&d.level===niveau);
+  if(device)return <Detail device={device} nl/>;
+ }
  return <><ProductSiteHeader country="NL" productName={maxName} brand={{name:"Signia",href:"https://oogvoororen.nl/hoortoestellen/signia"}}/><main className="wide cro-complete-page" id="main-content">
   <style>{`
    #max-hero{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);grid-template-areas:"gallery heading" "gallery offer";grid-template-rows:auto 1fr;gap:0 clamp(32px,4vw,68px);align-items:start;margin:12px 0 42px;color:#153a32}
@@ -58,6 +66,9 @@ export default function SigniaMaxProduct(){
    #max-hero .max-heading{grid-area:heading;padding-top:10px}
    #max-hero h1{font-size:clamp(34px,3.2vw,46px);line-height:1.12;letter-spacing:-.043em;margin:0 0 14px;text-wrap:balance;color:inherit}
    #max-hero .max-rating{display:inline-flex;align-items:center;gap:8px;color:#09684f;font-size:17px;text-underline-offset:4px}
+   #max-hero .max-versions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+   #max-hero .max-versions a{flex:1;min-width:88px;padding:8px;border-radius:12px;border:1px solid #bfd4cb;display:grid;font-size:16px;text-decoration:none;color:#19443a;text-align:center}
+   #max-hero .max-versions a[aria-current],#max-hero .max-versions a:hover{background:#e8f6ee;border-color:#007556}
    #max-hero .max-offer{grid-area:offer;font-size:18px;line-height:1.55}
    #max-hero .max-offer p{font-size:inherit;margin:15px 0 18px;color:#344d46}
    #max-hero .max-price{display:flex;align-items:baseline;gap:0 12px;flex-wrap:wrap;border-top:1px solid #d5e6df;padding-top:16px}
@@ -90,7 +101,10 @@ export default function SigniaMaxProduct(){
    </div>
    <Gallery/>
    <div className="max-offer">
-    <p>De MaX 7 helpt u gesprekken aan tafel te volgen, ook als mensen door elkaar praten.</p>
+    <div className="max-versions" role="group" aria-label="Kies uw MaX-uitvoering">
+     {comparison.slice().reverse().map(([name,price])=><Link key={name} href={"?niveau="+name.slice(-1)} aria-current={name==="MaX 7"?"page":undefined}><strong>{name}</strong>{euros(price)}</Link>)}
+    </div>
+    <p>De MaX 7 biedt de meeste hulp bij groepsgesprekken en vermindert galm automatisch. <a className="underline" href="#specificaties">Vergelijk de verschillen</a></p>
     <div className="max-price">
      <strong>{euros(2245)}</strong><span>per hoortoestel</span>
      <a href="#prijs">Prijs voor twee toestellen en vergoeding</a>
